@@ -7,4 +7,4 @@ L'[EMA](https://www.mines-ales.fr/), fondée en 1843, propose aujourd'hui une fo
 
 - Concevoir et mettre en œuvre une plateforme robotique mobile pour enseigner le fonctionnement de micro-controlleurs et de [ROS](https://www.ros.org/) (Robot Operating System)
 - Documenter les démarches nécessaires afin de permettre la construction de 10 plateformes robotiques au total
-- Créer un [support pédagogique](https://github.com/Rattiputz/plateforme-robotique-mobile/wiki/Home) facile d'utilisation ^^
+- Créer un [support pédagogique](https://github.com/Rattiputz/plateforme-robotique-mobile/wiki/Home) facile d'utilisation ^^ (cette mise en abîme n'excuse pas que la page ne soit pas encore créée...)
