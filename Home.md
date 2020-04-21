@@ -12,7 +12,7 @@ L'[EMA](https://www.mines-ales.fr/), fondée en 1843, propose aujourd'hui une fo
 ## Structure du projet
 
 Le repository [plateforme-robotique-mobile](/Rattiputz/plateforme-robotique-mobile) contient tout ce qui est néssecaire pour la mise en œuvre des robots.
-- [CAO](/Rattiputz/plateforme-robotique-mobile/CAO) contient les modèles 3D nécessaires à la modélisation et simulation du robot
-- [archives](/Rattiputz/plateforme-robotique-mobile/archives) recense les documents des versions antérieures de la plateforme
-- [documentation](/Rattiputz/plateforme-robotique-mobile/documentation) contient les documents rédigés par Ko-sinus (monitorat recherche) ainsi que des documents pour la prise en main de ROS
-- [prm_ws](/Rattiputz/plateforme-robotique-mobile/prm_ws) contient le fichier source pour la construction du système ROS pour le pilotage des plateformes robotiques
+- [CAO](/Rattiputz/plateforme-robotique-mobile/tree/master/CAO) contient les modèles 3D nécessaires à la modélisation et simulation du robot
+- [archives](/Rattiputz/plateforme-robotique-mobile/tree/master/archives) recense les documents des versions antérieures de la plateforme
+- [documentation](/Rattiputz/plateforme-robotique-mobile/tree/master/documentation) contient les documents rédigés par Ko-sinus (monitorat recherche) ainsi que des documents pour la prise en main de ROS
+- [prm_ws](/Rattiputz/plateforme-robotique-mobile/tree/master/prm_ws) contient le fichier source pour la construction du système ROS pour le pilotage des plateformes robotiques
