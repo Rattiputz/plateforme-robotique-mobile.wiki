@@ -21,7 +21,8 @@ sudo rosdep init
 rosdep update
 ```
 Ensuite, nous installons Gazebo 9 et différents packages en suivant [La mise à jour des packages](http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install) et [L'installation des différents packages](https://medium.com/@abhiksingla10/setting-up-ros-kinetic-and-gazebo-8-or-9-70f2231af21a):
-...
+
+```
 sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
 wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
 sudo apt-get update
@@ -31,11 +32,13 @@ sudo apt-get install ros-kinetic-controller-manager ros-kinetic-joint-state-cont
 sudo apt-get install ros-kinetic-rqt-plot ros-kinetic-rqt-graph ros-kinetic-rqt-rviz ros-kinetic-rqt-tf-tree
 sudo apt-get install ros-kinetic-gazebo9-ros ros-kinetic-kdl-conversions ros-kinetic-kdl-parser ros-kinetic-forward-command-controller ros-kinetic-tf-conversions ros-kinetic-xacro ros-kinetic-joint-state-publisher ros-kinetic-robot-state-publisher
 sudo apt-get install ros-kinetic-ros-control ros-kinetic-ros-controllers
-...
+```
+
 De plus, il est nécessaire d'installer d'autres packages pour notamment la navigation du robot:
-...
+
+```
 sudo apt-get install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
 sudo apt-get install ros-kinetic-gmapping
 sudo apt-get install ros-kinetic-turtlebot
 sudo apt-get install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
-...
+```
