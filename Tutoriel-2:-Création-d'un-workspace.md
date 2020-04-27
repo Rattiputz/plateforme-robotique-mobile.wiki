@@ -11,3 +11,4 @@ source devel/setup.bash
 echo $ROS_PACKAGE_PATH
 /home/youruser/catkin_ws/src:/opt/ros/kinetic/shar
 ```
+Pour pouvoir utiliser le modèle du robot défini dans le cadre de notre étude il suffit de remplacer le dossier source du workspace actuel par [le dossier source](Rattiputz/plateforme-robotique-mobile/prm_ws) puis de faire `catkin_make`.
