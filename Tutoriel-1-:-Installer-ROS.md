@@ -20,7 +20,7 @@ sudo apt install python-rosdep
 sudo rosdep init
 rosdep update
 ```
-Ensuite, nous installons Gazebo 9 et différents packages en suivant [La mise à jour des packages](http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install) et [L'installation des différents packages](https://medium.com/@abhiksingla10/setting-up-ros-kinetic-and-gazebo-8-or-9-70f2231af21a):
+Ensuite, nous installons Gazebo 9 et différents packages en suivant [la mise à jour des packages](http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install) et [l'installation des différents packages](https://medium.com/@abhiksingla10/setting-up-ros-kinetic-and-gazebo-8-or-9-70f2231af21a):
 
 ```
 sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
