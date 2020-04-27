@@ -34,7 +34,7 @@ sudo apt-get install ros-kinetic-gazebo9-ros ros-kinetic-kdl-conversions ros-kin
 sudo apt-get install ros-kinetic-ros-control ros-kinetic-ros-controllers
 ```
 
-De plus, il est nécessaire d'installer d'autres packages pour notamment la navigation du robot:
+De plus, il est nécessaire d'installer d'autres packages pour respectivement le bon lancement de rviz, le gmapping, le contrôle du robot au clavier et la navigation autonome:
 
 ```
 sudo apt-get install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
