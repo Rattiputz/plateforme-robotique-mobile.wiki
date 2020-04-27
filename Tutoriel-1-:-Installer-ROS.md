@@ -42,4 +42,4 @@ sudo apt-get install ros-kinetic-gmapping
 sudo apt-get install ros-kinetic-turtlebot
 sudo apt-get install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
 ```
-Pour vérifier le bon fonctionnement de ROS lancer `roscore` dans un terminal et il est également intéressant de vérifier le bon fonctionnement de gazebo en exécutant `gazebo` dans un terminal.
+Pour vérifier le bon fonctionnement de ROS lancer `roscore` dans un terminal. Puis vérifier le bon fonctionnement de gazebo en exécutant `gazebo` dans un terminal.
