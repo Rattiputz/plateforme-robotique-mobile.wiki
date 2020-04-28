@@ -34,13 +34,14 @@ sudo apt-get install ros-kinetic-gazebo9-ros ros-kinetic-kdl-conversions ros-kin
 sudo apt-get install ros-kinetic-ros-control ros-kinetic-ros-controllers
 ```
 
-De plus, il est nécessaire d'installer d'autres packages pour respectivement le bon lancement de rviz, le gmapping, le contrôle du robot au clavier et la navigation autonome:
+De plus, il est nécessaire d'installer d'autres packages pour respectivement le bon lancement de rviz, le gmapping, le contrôle du robot au clavier, la navigation autonome et hectorSLAM:
 
 ```
 sudo apt-get install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
 sudo apt-get install ros-kinetic-gmapping
 sudo apt-get install ros-kinetic-turtlebot
 sudo apt-get install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
+sudo apt-get install ros-kinetic-tf-conversions
 ```
 Pour vérifier le bon fonctionnement de ROS lancer `roscore` dans un terminal. Puis vérifier le bon fonctionnement de gazebo en exécutant `gazebo` dans un terminal.
 
