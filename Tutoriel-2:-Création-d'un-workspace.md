@@ -5,10 +5,18 @@ mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws/
 catkin_make
 ```
-Pour qu'à chaque fois qu'on source le répertoire du workspace au lancement d'un terminal il est nécessaire d'exécuter:
+Pour qu'à chaque fois qu'on source le répertoire du workspace au lancement d'un terminal il est nécessaire d'ajouter `source ~/catkin_ws/devel/setup.bash` à `~/.bashrc`. La commande suivante permet de vérifier la bonne configuration du workspace:
 ```
-source devel/setup.bash
-echo $ROS_PACKAGE_PATH
-/home/youruser/catkin_ws/src:/opt/ros/kinetic/shar
+$ echo $ROS_PACKAGE_PATH
+/home/youruser/catkin_ws/src:/opt/ros/kinetic/share
 ```
-Pour pouvoir utiliser le modèle du robot défini dans le cadre de notre étude il suffit de remplacer le dossier source du workspace actuel par [le dossier source](/Rattiputz/plateforme-robotique-mobile/tree/master/prm_ws) puis de faire `catkin_make`.
+Pour pouvoir utiliser le modèle du robot défini dans le cadre de notre étude il suffit de remplacer le dossier source d'un workspace `~/prm_ws` par le [dossier source](/Rattiputz/plateforme-robotique-mobile/tree/master/prm_ws) puis d'executer `catkin_make`. Il faut évidemment penser à sourcer ce workspace.
+La procédure complète est la suivante :
+```
+git clone https://github.com/Rattiputz/plateforme-robotique-mobile.git ~/plateforme-robotique-mobile
+mkdir -p ~/prm_ws/src
+cp -r ~/plateforme-robotique-mobile/prm_ws/src ~/prm_ws/
+cd ~/prm_ws
+catkin_make
+echo "source ~/prm_ws/devel/setup.bash" >> ~/.bashrc
+```
