@@ -11,3 +11,4 @@ Le langage de programmation utilisé pour ce modèle est le XML.
 
 Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot.
 
+[[images/Fusion_model.png]]
