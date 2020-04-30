@@ -10,7 +10,7 @@ Pour qu'à chaque fois qu'on source le répertoire du workspace au lancement d'u
 $ echo $ROS_PACKAGE_PATH
 /home/youruser/catkin_ws/src:/opt/ros/kinetic/share
 ```
-Pour pouvoir utiliser le modèle du robot défini dans le cadre de notre étude il suffit de remplacer le dossier source d'un workspace `~/prm_ws` par le [dossier source](/Rattiputz/plateforme-robotique-mobile/tree/master/prm_ws) puis d'executer `catkin_make -DCMAKE_BUILD_TYPE=Release`. Il faut évidemment penser à sourcer ce workspace.
+Pour pouvoir utiliser le modèle du robot défini dans le cadre de notre étude il suffit de remplacer le dossier source d'un workspace `~/prm_ws` par le [dossier source](/Rattiputz/plateforme-robotique-mobile/tree/master/prm_ws) puis d'executer `catkin_make -DCMAKE_BUILD_TYPE=Release` (`-DCMAKE_BUILD_TYPE=Release` semble en fait très important pour compiler les packages de manière optimisée). Il faut évidemment penser à sourcer ce workspace.
 La procédure complète est la suivante :
 ```
 git clone https://github.com/Rattiputz/plateforme-robotique-mobile.git ~/plateforme-robotique-mobile
