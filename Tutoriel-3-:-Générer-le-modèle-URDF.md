@@ -9,6 +9,12 @@ Le langage de programmation utilisé pour ce modèle est le XML.
 
 ## Le modèle 3D
 
-Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot.
+Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot. Il est important de créer
 
 [[images/Fusion_model.png]]
+
+Le plugin [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) permet de convertir le modèle 3D de Fusion 360 en un modèle urdf. Il est important de créer une copie du fichier avant de lancer le script.
+
+[[images/Urdf_generation(1).png]]
+
+La procédure complète est décrite dans `générer_urdf.txt` [/CAO](/Rattiputz/plateforme-robotique-mobile/tree/master/CAO).
