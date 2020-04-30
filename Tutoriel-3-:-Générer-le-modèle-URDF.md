@@ -9,7 +9,7 @@ Le langage de programmation utilisé pour ce modèle est le XML.
 
 ## Le modèle 3D
 
-Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot. Il est important de créer
+Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot. La procédure complète est décrite par `générer_urdf.txt` dans [/CAO](/Rattiputz/plateforme-robotique-mobile/tree/master/CAO).
 
 [[images/Fusion_model.png]]
 
@@ -17,4 +17,9 @@ Le plugin [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) permet de con
 
 [[images/Urdf_generation(1).png]]
 
-La procédure complète est décrite dans `générer_urdf.txt` [/CAO](/Rattiputz/plateforme-robotique-mobile/tree/master/CAO).
+[[images/Urdf_generation(2).png]]
+
+Le dossier généré par le script contient un modèle urdf complet du robot.
+
+[[images/Urdf_generation(3).png]]
+
