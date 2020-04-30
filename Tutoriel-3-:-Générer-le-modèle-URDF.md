@@ -9,4 +9,5 @@ Le langage de programmation utilisé pour ce modèle est le XML.
 
 ## Le modèle 3D
 
-Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot
+Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot.
+
