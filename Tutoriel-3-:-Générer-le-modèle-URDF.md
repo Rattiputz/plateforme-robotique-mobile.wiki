@@ -23,3 +23,5 @@ Le dossier généré par le script contient un modèle urdf complet du robot.
 
 [[images/Urdf_generation(3).png]]
 
+## Structure de l'urdf
+
