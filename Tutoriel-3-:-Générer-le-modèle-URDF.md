@@ -25,3 +25,7 @@ Le dossier généré par le script contient un modèle urdf complet du robot.
 
 ## Structure de l'urdf
 
+Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il peut être lancé dans Gazebo et RViz), mais nous allons utiliser le code XML utilisé pour mettre à jour notre modèle existant.
+
+[[Sortie_plugin.png]]
+
