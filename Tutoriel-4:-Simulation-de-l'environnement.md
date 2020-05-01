@@ -7,7 +7,7 @@ Ensuite, il faut lancé gazebo pour simuler l'environnement:
 `roslaunch prm_gazebo prm_world.launch`
 Dans lequel, on peut ajouter différent obstacle et voir l'évolution du robot.
 Puis, il faut lancer rviz:
-`prm_rvis.launch` 
+`prm_rviz.launch` 
 
 RAJOUTER UNE IMAGE
 
