@@ -27,5 +27,10 @@ Le dossier généré par le script contient un modèle urdf complet du robot.
 
 Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il peut être lancé dans Gazebo et RViz), mais nous allons utiliser le code XML utilisé pour mettre à jour notre modèle existant.
 
-[[Sortie_plugin.png]]
+[[images/Sortie_plugin.png]]
 
+Le dossier meshes contient les fichiers .stl (format standard industriel pour corps volumétriques) qui composent le modèle 3D du robot.
+
+[[images/Meshes_urdf.png]]
+
+Ces corps
