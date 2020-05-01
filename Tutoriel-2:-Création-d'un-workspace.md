@@ -20,3 +20,5 @@ cd ~/prm_ws
 catkin_make -DCMAKE_BUILD_TYPE=Release
 echo "source ~/prm_ws/devel/setup.bash" >> ~/.bashrc
 ```
+
+Important : ne pas utiliser `sudo` pour executer ces commandes, ce qui aurait pour conséquence de rendre le workspace inaccessible par ROS, qui n'utilise pas systématiquement `sudo`.
