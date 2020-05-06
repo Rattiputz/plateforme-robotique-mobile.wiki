@@ -46,5 +46,9 @@ Chaque fichier a un rôle différent ici :
 - `PRM_components_urdf.gazebo` est l'interface avec Gazebo qui définit les propriétés des composantes actives du robot (capteurs par exemple)
 - `materials.xacro` contient des informations qui définissent les matériaux pour l'apparence
 
-### Adaptation à notre modèle
+### Adaptation à notre robot
 
+Malgré le fait qu'il est possible de charger ce modèle dans Gazebo (les fichiers de lancement étant générés automatiquement), nous n'allons utiliser que le contenu pour mettre à jour le modèle de notre robot. Cette méthode a plusieurs avantages :
+
+1. Tant que la nomenclature est respectée dans Fusion 360, une modification même complexe dans la disposition/géométrie du robot ne génère pas un modèle urdf fautif
+2. Les capteurs et certaines pièces doivent être définis manuellement pour le bon fonctionnement en simulation
