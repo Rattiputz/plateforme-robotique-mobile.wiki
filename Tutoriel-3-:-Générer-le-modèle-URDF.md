@@ -25,6 +25,8 @@ Le dossier généré par le script contient un modèle urdf complet du robot.
 
 ## Structure de l'urdf
 
+### Fichiers générés par fusion2urdf
+
 Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il peut être lancé dans Gazebo et RViz), mais nous allons utiliser le code XML utilisé pour mettre à jour notre modèle existant.
 
 [[images/Sortie_plugin.png]]
@@ -37,10 +39,12 @@ Ces corps ne constituent pas en eux-mêmes un robot : les fichiers .stl ne conti
 
 [[images/Contenu_urdf.png]]
 
-Chaque fichier sert un rôle différent ici :
+Chaque fichier a un rôle différent ici :
 
 - `PRM_components_urdf.xacro` contient l'information sur les **liens** (`link` en anglais), les pièces du robot (le nom peut pretter à confusion). Ces **liens** sont reliés par des **joints**, ce qui permet de définir la géometrie du robot
 - `PRM_components_urdf.trans` introduit la notion de **transmission**. Il s'agit d'interfaces avec les logiciels de simulation qui permettent d'imposer par exemple des forces ou des vitesses à des liaisons afin d'animer le robot
 - `PRM_components_urdf.gazebo` est l'interface avec Gazebo qui définit les propriétés des composantes actives du robot (capteurs par exemple)
 - `materials.xacro` contient des informations qui définissent les matériaux pour l'apparence
+
+### Adaptation à notre modèle
 
