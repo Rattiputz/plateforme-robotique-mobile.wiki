@@ -11,17 +11,17 @@ Le langage de programmation utilisé pour ce modèle est le XML.
 
 Bien qu'on peut générer le modèle urdf manuellement, nous utiliserons un logiciel de CAO (conception assistée par ordinateur) pour concevoir le robot. La procédure complète est décrite par `générer_urdf.txt` dans [/CAO](/Rattiputz/plateforme-robotique-mobile/tree/master/CAO).
 
-[[images/Fusion_model.png]]
+[[images/tutoriel_3/Fusion_model.png]]
 
 Le plugin [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) permet de convertir le modèle 3D de Fusion 360 en un modèle urdf. Il est important de créer une copie du fichier avant de lancer le script.
 
-[[images/Urdf_generation(1).png]]
+[[images/tutoriel_3/Urdf_generation(1).png]]
 
-[[images/Urdf_generation(2).png]]
+[[images/tutoriel_3/Urdf_generation(2).png]]
 
 Le dossier généré par le script contient un modèle urdf complet du robot.
 
-[[images/Urdf_generation(3).png]]
+[[images/tutoriel_3/Urdf_generation(3).png]]
 
 ## Structure de l'urdf
 
@@ -29,15 +29,15 @@ Le dossier généré par le script contient un modèle urdf complet du robot.
 
 Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il peut être lancé dans Gazebo et RViz), mais nous allons utiliser le code XML utilisé pour mettre à jour notre modèle existant.
 
-[[images/Sortie_plugin.png]]
+[[images/tutoriel_3/Sortie_plugin.png]]
 
 Le dossier meshes contient les fichiers .stl (format standard industriel pour corps volumétriques) qui composent le modèle 3D du robot.
 
-[[images/Meshes_urdf.png]]
+[[images/tutoriel_3/Meshes_urdf.png]]
 
 Ces corps ne constituent pas en eux-mêmes un robot : les fichiers .stl ne contiennent pas d'informations sur la manière de les _joindre_ ; c'est le rôle de l'urdf.
 
-[[images/Contenu_urdf.png]]
+[[images/tutoriel_3/Contenu_urdf.png]]
 
 Chaque fichier a un rôle différent ici :
 
