@@ -33,4 +33,14 @@ Le dossier meshes contient les fichiers .stl (format standard industriel pour co
 
 [[images/Meshes_urdf.png]]
 
-Ces corps
+Ces corps ne constituent pas en eux-mêmes un robot : les fichiers .stl ne contiennent pas d'informations sur la manière de les _joindre_ ; c'est le rôle de l'urdf.
+
+[[images/Contenu_urdf.png]]
+
+Chaque fichier sert un rôle différent ici :
+
+- `PRM_components_urdf.xacro` contient l'information sur les **liens** (`link` en anglais), les pièces du robot (le nom peut pretter à confusion). Ces **liens** sont reliés par des **joints**, ce qui permet de définir la géometrie du robot
+- `PRM_components_urdf.trans` introduit la notion de **transmission**. Il s'agit d'interfaces avec les logiciels de simulation qui permettent d'imposer par exemple des forces ou des vitesses à des liaisons afin d'animer le robot
+- `PRM_components_urdf.gazebo` est l'interface avec Gazebo qui définit les propriétés des composantes actives du robot (capteurs par exemple)
+- `materials.xacro` contient des informations qui définissent les matériaux pour l'apparence
+
