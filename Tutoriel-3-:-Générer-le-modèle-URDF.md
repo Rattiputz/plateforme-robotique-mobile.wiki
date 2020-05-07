@@ -120,8 +120,8 @@ Un lien est notamment représenté par un repère ajouté automatiquement au mod
 
 Pour mettre à jour les liens :
 
-1. changer le paramètre <mesh filename="[...]"/> pour qu'il corresponde au chemin vers les .stl du workspace (dans notre cas <mesh filename="package://prm_description/meshes/[nom du fichier ici]"/>). Le matériau par défaut peut être supprimé.
-2. remplacer les origines de `<inertial>`, `<visual>` et `<collision>` par les nouvelles valeurs (les deux dernières sont identiques), puis remplacer la masse et matrice d'inertie de `inertial` par les nouvelles valeurs.
+1. Changer le paramètre <mesh filename="[...]"/> pour qu'il corresponde au chemin vers les .stl du workspace (dans notre cas <mesh filename="package://prm_description/meshes/[nom du fichier ici]"/>). Le matériau par défaut peut être supprimé.
+2. Remplacer les origines de `<inertial>`, `<visual>` et `<collision>` par les nouvelles valeurs (les deux dernières sont identiques), puis remplacer la masse et matrice d'inertie de `inertial` par les nouvelles valeurs.
 
 _Remarque :_ ne pas effectuer cette démarche pour `stem` et `caster`, nous allons les éditer manuellement par la suite.
 
