@@ -1,7 +1,7 @@
 # Qu'est-ce qu'est un modèle URDF?
 
 <details>
-  <summary>Montrer cette partie</summary>
+  <summary><code>Montrer cette partie</code></summary>
   <p>
 
 La première étape vers le contrôle d'un robot à l'aide de ROS est l'obtention d'un modèle numérique du robot. Nous utiliserons celui-ci pour deux choses principalement :
@@ -90,7 +90,7 @@ est commentée. Cette modification permet de charger le modèle dans RViz sans u
 # Mettre à jour le modèle URDF
 
 <details>
-  <summary>Montrer cette partie</summary>
+  <summary><code>Montrer cette partie</code></summary>
   <p>
 
 ## Quelques ressources utiles
@@ -107,7 +107,7 @@ Nous supposons également qu'un workspace `prm_ws` a été créé dans `~/` avec
 ## Mise à jour des .stl
 
 <details>
-  <summary>Montrer cette partie</summary>
+  <summary><code>Montrer cette partie</code></summary>
   <p>
 
 La première étape est de remplacer les anciens fichiers .stl avec les nouveaux fichiers générés, en particulier lorsque la géométrie ou la position du robot ont changé.
@@ -124,7 +124,7 @@ _Remarque :_ le nom des fichiers .stl contient leur numéro de version de Fusion
 ## Mise à jour de `prm.xacro`
 
 <details>
-  <summary>Montrer cette partie</summary>
+  <summary><code>Montrer cette partie</code></summary>
   <p>
 
 Il s'agit de la plus grande modification du modèle. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.xacro`.
@@ -277,7 +277,7 @@ Il faudra par la suite analyser tous les capteurs pour s'assurer que l'orientati
 ## Mise à jour de `prm.gazebo`
 
 <details>
-  <summary>Montrer cette partie</summary>
+  <summary><code>Montrer cette partie</code></summary>
   <p>
 
 Ce fichier gère la représentation des capteurs dans Gazebo. Ainsi il n'est utilisé que lors de la simulation. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.gazebo`.
@@ -290,7 +290,7 @@ Il suffit de modifier le nom des joints s'ils ont subi des modifications dans `p
 ## Mise à jour de `prm_control/prm_control.yaml`
 
 <details>
-  <summary>Montrer cette partie</summary>
+  <summary><code>Montrer cette partie</code></summary>
   <p>
 
 Ce fichier gère les controlleurs lors de la simulation. Ainsi il n'est utilisé que lors de la simulation.
