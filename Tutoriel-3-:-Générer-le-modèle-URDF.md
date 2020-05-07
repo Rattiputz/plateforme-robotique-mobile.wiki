@@ -89,7 +89,7 @@ est commentée. Cette modification permet de charger le modèle dans RViz sans u
 
 # Mettre à jour le modèle URDF
 
-<details open>
+<details>
   <summary>Montrer cette partie</summary>
   <p>
 
