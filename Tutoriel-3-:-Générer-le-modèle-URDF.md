@@ -106,13 +106,26 @@ Nous supposons également qu'un workspace `prm_ws` a été créé dans `~/` avec
 
 ## Mise à jour des .stl
 
+<details>
+  <summary>Montrer cette partie</summary>
+  <p>
+
 La première étape est de remplacer les anciens fichiers .stl avec les nouveaux fichiers générés, en particulier lorsque la géométrie ou la position du robot ont changé.
 
 Pour cela, supprimer le contenu de `prm_description/meshes` (en le sauvegardant éventuellement) et le remplacer par le contenu de `PRM_components_urdf_description/meshes`. Veiller à ce que les nouveaux fichiers .stl soient des **binary** (et non pas **ASCII**). La version la plus récente du plugin devrait le faire automatiquement.
 
+**Attention :** il ne faut pas utiliser de caractères spéciaux dans les fichiers codés en xml.
+
 _Remarque :_ le nom des fichiers .stl contient leur numéro de version de Fusion 360. Nous avons fait le choix de nous adapter à cette nommenclature, mais il est envisageable de changer le nom de ces fichiers manuellement pour ne pas inclure le numéro de version afin de ne pas devoir modifier les noms des pièces établis dans le modèle urdf.
 
+  </p>
+</details>
+
 ## Mise à jour de `prm.xacro`
+
+<details>
+  <summary>Montrer cette partie</summary>
+  <p>
 
 Il s'agit de la plus grande modification du modèle. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.xacro`.
 
@@ -254,12 +267,56 @@ Pour le lidar, ajouter
 ```
 Il faudra par la suite analyser tous les capteurs pour s'assurer que l'orientation est la bonne. Nous décrirons dans les tutoriels suivants comment visualiser les repères des capteurs.
 
+`prm.xacro` étant prêt, il faut le copier (`prm_reel.xacro`) en veillant à commenter la ligne
+```xml
+<!--xacro:include filename="$(find prm_description)/urdf/prm.gazebo" /-->
+```
+  </p>
+</details>
+
 ## Mise à jour de `prm.gazebo`
 
+<details>
+  <summary>Montrer cette partie</summary>
+  <p>
 
-Il s'agit de la plus grande modification du modèle. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.gazebo`.
+Ce fichier gère la représentation des capteurs dans Gazebo. Ainsi il n'est utilisé que lors de la simulation. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.gazebo`.
 
-### 1. **Modification des liens**
+Il suffit de modifier le nom des joints s'ils ont subi des modifications dans `prm.xacro` (notamment `camera_*`, `laser_*` changent de nom avec le numéro de la version sur fusion 360).
 
   </p>
 </details>
+
+## Mise à jour de `prm_control/prm_control.yaml`
+
+<details>
+  <summary>Montrer cette partie</summary>
+  <p>
+
+Ce fichier gère les controlleurs lors de la simulation. Ainsi il n'est utilisé que lors de la simulation.
+
+1. Modifier les noms des joints si une modification a été opérée
+
+2. Ajuster le gain des controlleurs (caméra ici) :
+```yaml
+camera_pan_controller:
+  type: "effort_controllers/JointPositionController"
+  joint: "pan_joint"
+  pid: {p: 0.5, i: 0.5, d: 0.0} #Attention, d peut rendre le modele extremement instable
+
+camera_tilt_controller:
+  type: "effort_controllers/JointPositionController"
+  joint: "tilt_joint"
+  pid: {p: 0.5, i: 0.5, d: 0.0}
+```
+  </p>
+</details>
+
+  </p>
+</details>
+
+# Conclusion
+
+Cette procédure peut paraître longue, mais peut être rapide avec un peu d'entraînement.
+
+Quand le résultat de la simulation est satisfaisant, nous préconisons de remplacer les fichiers modifiés dans /plateforme-robotique-mobile (repo), puisqu'il s'agira toujours de la version précédente. Cela permet aussi de mettre à jour facilement le remote sur github.
