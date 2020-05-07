@@ -108,12 +108,35 @@ Il s'agit de la plus grande modification du modèle. Les données viennent du fi
 
 [[Urdf_reel_lien.png]]
 
-Un lien comporte toutes les données nécessaires à la représentation d'une pièce dans un logiciel de simulation :
+Un **lien** comporte toutes les données nécessaires à la représentation d'une pièce dans un logiciel de simulation :
 
 - des données inertielles dont l'origine inertielle, la masse et la matrice inertielle
 - des informations pour la visualisation de la pièce (origine de la pièce et modèle 3D)
 - la collision (origine de la pièce et modèle 3D). Il est possible de la renseigner manuellement pour simplifier la simulation (cylindre pour remplacer une roue complexe, etc.)
 
-Une particularité du `base_link` est l'attribut `<pose>` 
+Une particularité du `base_link` est l'attribut `<pose>` : il définit en coordonnées absolues le placement initial du robot (xyz - rpy).
 
-### 2. **partie 2**
+Un lien est notamment représenté par un repère ajouté automatiquement au modèle du robot. Les pièces **enfant** (qui sont liés à cette pièce) sont représentés par des repères placés en coordonnées relatives par rapport au repère du **parent**. Ainsi les attributs `<origin>` sont en fait en coordonnées relatives.
+
+Pour mettre à jour les liens :
+
+1. changer le paramètre <mesh filename="[...]"/> pour qu'il corresponde au chemin vers les .stl du workspace (dans notre cas <mesh filename="package://prm_description/meshes/[nom du fichier ici]"/>). Le matériau par défaut peut être supprimé.
+2. remplacer les origines de `<inertial>`, `<visual>` et `<collision>` par les nouvelles valeurs (les deux dernières sont identiques), puis remplacer la masse et matrice d'inertie de `inertial` par les nouvelles valeurs.
+
+_Remarque :_ ne pas effectuer cette démarche pour `stem` et `caster`, nous allons les éditer manuellement par la suite.
+
+### 2. **Modification des joints et transmissions**
+
+[[Urdf_reel_joint.png]]
+
+Un **joint** est l'équivalent d'une liaison en Sciences de l'Ingénieur. On lui donne un nom qui l'identifie de manière unique et un type qui definit ses degrés de liberté.
+
+- l'attribut `origin` définit la position et l'orientation de liaison en coordonnées relatives
+- les attributs `<parent>` et `<child>` définissent les deux pièces liées par le **joint**
+
+En fonction du type de liaison d'autres attributs peuvent s'ajouter :
+
+- `<axis>` définit l'axe de rotation d'une liaison pivot
+- `<limit>` peut imposer des limites angulaires ou d'effort par exemple à une liaison (pour simuler un servo qui limite sa rotation à [-π/2;π/2] par exemple)
+
+Une **transmission**
