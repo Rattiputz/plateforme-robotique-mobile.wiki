@@ -1,5 +1,8 @@
 # Qu'est-ce qu'est un modèle URDF?
 
+<details>
+  <summary></summary>
+
 La première étape vers le contrôle d'un robot à l'aide de ROS est l'obtention d'un modèle numérique du robot. Nous utiliserons celui-ci pour deux choses principalement :
 
 - la représentation du robot et des données capteurs dans RViz
@@ -80,7 +83,13 @@ Le dernier fichier que contient `prm_description` est `prm_reel.xacro`. Celui-ci
 
 est commentée. Cette modification permet de charger le modèle dans RViz sans utiliser de controlleurs (entité qui communique des données à ROS) simulés. Nous pourrons ainsi écrire nos propres controlleurs pour transmettre à ROS les données des capteurs qui sont physiquement sur le robot.
 
+</details>
+
 # Mettre à jour le modèle URDF
+
+<details>
+  <summary></summary>
+
 ## Quelques ressources utiles
 
 - Téléchargement de [Fusion 360](https://www.autodesk.com/products/fusion-360/students-teachers-educators) pour l'éducation
@@ -140,3 +149,5 @@ En fonction du type de liaison d'autres attributs peuvent s'ajouter :
 - `<limit>` peut imposer des limites angulaires ou d'effort par exemple à une liaison (pour simuler un servo qui limite sa rotation à [-π/2;π/2] par exemple)
 
 Une **transmission**
+
+</details>
