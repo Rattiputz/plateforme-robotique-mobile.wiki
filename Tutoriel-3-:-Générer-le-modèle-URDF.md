@@ -85,3 +85,35 @@ est commentée. Cette modification permet de charger le modèle dans RViz sans u
 
 - Téléchargement de [Fusion 360](https://www.autodesk.com/products/fusion-360/students-teachers-educators) pour l'éducation
 - Repository git de [fusion2urdf](https://github.com/syuntoku14/fusion2urdf)
+
+## Prérequis
+
+Nous supposons que le plugin fusion2urdf a été installé sur Fusion 360 (Windows) et que l'execution a été effectuée sur une copie du modèle 3D nommée `PRM_components_urdf` (**Attention :** veiller à ce que l'unité soit le millimètre). Le dossier généré par fusion2urdf doit s'appeler `PRM_components_urdf_description`. La dernière mise à jour du plugin doit être ultérieure au 01/04/2020.
+
+Nous supposons également qu'un workspace `prm_ws` a été créé dans `~/` avec le fichier source de ce repository. Nous utiliserons ici le package `prm_description`.
+
+## Mise à jour des .stl
+
+La première étape est de remplacer les anciens fichiers .stl avec les nouveaux fichiers générés, en particulier lorsque la géométrie ou la position du robot ont changé.
+
+Pour cela, supprimer le contenu de `prm_description/meshes` (en le sauvegardant éventuellement) et le remplacer par le contenu de `PRM_components_urdf_description/meshes`. Veiller à ce que les nouveaux fichiers .stl soient des **binary** (et non pas **ASCII**). La version la plus récente du plugin devrait le faire automatiquement.
+
+_Remarque :_ le nom des fichiers .stl contient leur numéro de version de Fusion 360. Nous avons fait le choix de nous adapter à cette nommenclature, mais il est envisageable de changer le nom de ces fichiers manuellement pour ne pas inclure le numéro de version afin de ne pas devoir modifier les noms des pièces établis dans le modèle urdf.
+
+## Mise à jour de `prm.xacro`
+
+Il s'agit de la plus grande modification du modèle. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.xacro`.
+
+### 1. **Modification des liens**
+
+[[Urdf_reel_lien.png]]
+
+Un lien comporte toutes les données nécessaires à la représentation d'une pièce dans un logiciel de simulation :
+
+- des données inertielles dont l'origine inertielle, la masse et la matrice inertielle
+- des informations pour la visualisation de la pièce (origine de la pièce et modèle 3D)
+- la collision (origine de la pièce et modèle 3D). Il est possible de la renseigner manuellement pour simplifier la simulation (cylindre pour remplacer une roue complexe, etc.)
+
+Une particularité du `base_link` est l'attribut `<pose>` 
+
+### 2. **partie 2**
