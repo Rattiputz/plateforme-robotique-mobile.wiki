@@ -151,7 +151,7 @@ En fonction du type de liaison d'autres attributs peuvent s'ajouter :
 - `<axis>` définit l'axe de rotation d'une liaison pivot
 - `<limit>` peut imposer des limites angulaires ou d'effort par exemple à une liaison (pour simuler un servo qui limite sa rotation à [-π/2;π/2] par exemple)
 
-Une [**transmission**](http://wiki.ros.org/urdf/XML/Transmission)
+Une [**transmission**](http://wiki.ros.org/urdf/XML/Transmission) définit les propriétés d'un joint pour ajouter par exemple une
 
 
   </p>
