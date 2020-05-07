@@ -156,8 +156,110 @@ Une [**transmission**](http://wiki.ros.org/urdf/XML/Transmission) définit les p
 Pour mettre à jour les **joints** et **transmissions** :
 
 1. Actualiser l'attribut `<origin>` des joints (sauf pour `caster`).
-2. Changer éventuellement l'axe de rotation de certains joints en veillant à 
+2. Vérifier que les propriétés des joints et transmissions soient correctes (réduction mécanique, limites, etc.). fusion2urdf génère un fichier séparé pour les transmissions. Celui-ci est à ignorer, il n'y a que les transmissions de la version précédente de `prm.xacro` à reprendre.
 
+### 3. **Ajouts manuels**
+
+1. Remplacer le début du document par
+```xml
+<robot name="prm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--Raccourcis - similaires a des variabls auxquelles on assigne des valeurs par defaut-->
+  
+  <xacro:property name="cameraSize" value="0.05"/>
+  <xacro:property name="cameraMass" value="0.00109"/>
+
+  <xacro:include filename="$(find prm_description)/urdf/prm.gazebo" />
+  <xacro:include filename="$(find prm_description)/urdf/materials.xacro" />
+  <xacro:include filename="$(find prm_description)/urdf/macros.xacro" />
+```
+pour actualiser le nom du robot et les fichiers complémentaires.
+
+2. Remplacer les liens/joints/transmissions associés à caster par
+```xml
+<!--Roue Folle-->
+
+<!--Roue Folle - Rotation z-->
+<link name='stem'>
+  <inertial>
+    <mass value="0.008"/>
+    <inertia ixx="0.0" ixy="0.0" ixz="-1e-05" iyy="0.0" iyz="1e-05" izz="0.0"/>
+  </inertial>
+
+  <collision>
+    <geometry>
+      <cylinder radius='0.010319' length='0.003408'/>
+    </geometry>
+  </collision>
+
+  <visual>
+    <geometry>
+      <cylinder radius='0.010319' length='0.003408'/>
+    </geometry>
+  </visual>
+</link>
+
+<joint name="stem_joint" type="fixed">
+  <origin rpy="0 0 0" xyz="-0.084 0.13815 0.011704"/>
+  <parent link="base_link"/>
+  <child link="stem"/>
+   <axis xyz="0 0 1"/>
+  <limit effort="100000000" velocity="100000000"/>
+</joint>
+
+
+<!--Roue Folle - Rotation x-->
+<link name='caster'>
+  <inertial>
+    <mass value="0.008419"/>
+    <inertia ixx="0.000135796" ixy="0.0" ixz="0.0" iyy="0.000135796" iyz="0.0" izz="0.000135796"/>
+  </inertial>
+
+  <collision>
+    <geometry>
+      <sphere radius='0.005852'/>
+    </geometry>
+  </collision>
+
+  <visual>
+    <geometry>
+      <sphere radius='0.005852'/>
+    </geometry>
+  </visual>
+</link>
+
+<joint name="caster_joint" type="fixed">
+  <origin rpy="0 0 0" xyz="0 0 -0.007"/>
+  <parent link="stem"/>
+  <child link="caster"/>
+   <limit effort="100000000" velocity="100000000"/>
+</joint>
+```
+en adaptant l'origine de la bille porteuse au modèle (calcul manuel des coordonnées).
+
+3. Changer éventuellement l'axe de rotation de certains joints en veillant à utiliser des nombres entiers positifs pour les axes (par exemple `<axis xyz="0 1 0"/>`) selon la direction indiquée par `<axis>` (`xyz="0.0 0.01 -0.0` devient `xyz="0 1 0"`). Cette opération n'est pas forcément nécessaire, nous ne l'avons appliqué que aux roues.
+
+4. Ajouter des repères pour que les capteurs soient orientés dans la bonne direction.
+Pour le lidar, ajouter
+```xml
+<!--Ajout d'un repere supplementaire pour assurer une orientation correcte du lidar-->
+<joint name="laser_joint" type="fixed">
+  <origin xyz="0 0 0.16" rpy="0 0 0"/> <!--rpy="0 0 ${-pi/2}" par exemple pour tourner le lidar-->
+  <parent link="base_link"/>
+  <child link="laser"/>
+</joint>
+
+<link name="laser">
+</link>
+```
+Il faudra par la suite analyser tous les capteurs pour s'assurer que l'orientation est la bonne. Nous décrirons dans les tutoriels suivants comment visualiser les repères des capteurs.
+
+## Mise à jour de `prm.gazebo`
+
+
+Il s'agit de la plus grande modification du modèle. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.gazebo`.
+
+### 1. **Modification des liens**
 
   </p>
 </details>
