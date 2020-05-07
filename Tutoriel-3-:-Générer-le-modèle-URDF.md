@@ -83,5 +83,5 @@ est commentée. Cette modification permet de charger le modèle dans RViz sans u
 # Mettre à jour le modèle URDF
 ## Quelques ressources utiles
 
-- Téléchargement de (Fusion 360)[https://www.autodesk.com/products/fusion-360/students-teachers-educators] pour l'éducation
-- Repository git de (fusion2urdf)[https://github.com/syuntoku14/fusion2urdf]
+- Téléchargement de [Fusion 360](https://www.autodesk.com/products/fusion-360/students-teachers-educators) pour l'éducation
+- Repository git de [fusion2urdf](https://github.com/syuntoku14/fusion2urdf)
