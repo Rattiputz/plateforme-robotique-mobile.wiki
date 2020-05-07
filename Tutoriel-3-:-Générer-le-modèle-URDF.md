@@ -130,7 +130,7 @@ Une particularité du `base_link` est l'attribut `<pose>` : il définit en coord
 
 Un lien est notamment représenté par un repère ajouté automatiquement au modèle du robot. Les pièces **enfant** (qui sont liés à cette pièce) sont représentés par des repères placés en coordonnées relatives par rapport au repère du **parent**. Ainsi les attributs `<origin>` sont en fait en coordonnées relatives.
 
-Pour mettre à jour les liens :
+Pour mettre à jour les **liens** :
 
 1. Changer le paramètre <mesh filename="[...]"/> pour qu'il corresponde au chemin vers les .stl du workspace (dans notre cas <mesh filename="package://prm_description/meshes/[nom du fichier ici]"/>). Le matériau par défaut peut être supprimé.
 2. Remplacer les origines de `<inertial>`, `<visual>` et `<collision>` par les nouvelles valeurs (les deux dernières sont identiques), puis remplacer la masse et matrice d'inertie de `<inertial>` par les nouvelles valeurs.
