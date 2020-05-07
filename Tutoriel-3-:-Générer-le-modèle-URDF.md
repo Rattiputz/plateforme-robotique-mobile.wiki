@@ -1,7 +1,8 @@
 # Qu'est-ce qu'est un modèle URDF?
 
 <details>
-  <summary></summary>
+  <summary>Montrer cette partie</summary>
+  <p>
 
 La première étape vers le contrôle d'un robot à l'aide de ROS est l'obtention d'un modèle numérique du robot. Nous utiliserons celui-ci pour deux choses principalement :
 
@@ -83,12 +84,14 @@ Le dernier fichier que contient `prm_description` est `prm_reel.xacro`. Celui-ci
 
 est commentée. Cette modification permet de charger le modèle dans RViz sans utiliser de controlleurs (entité qui communique des données à ROS) simulés. Nous pourrons ainsi écrire nos propres controlleurs pour transmettre à ROS les données des capteurs qui sont physiquement sur le robot.
 
+  </p>
 </details>
 
 # Mettre à jour le modèle URDF
 
-<details>
-  <summary></summary>
+<details open>
+  <summary>Montrer cette partie</summary>
+  <p>
 
 ## Quelques ressources utiles
 
@@ -117,7 +120,7 @@ Il s'agit de la plus grande modification du modèle. Les données viennent du fi
 
 [[images/tutoriel_3/Urdf_reel_lien.png]]
 
-Un **lien** comporte toutes les données nécessaires à la représentation d'une pièce dans un logiciel de simulation :
+Un [**lien**](http://wiki.ros.org/urdf/XML/link) comporte toutes les données nécessaires à la représentation d'une pièce dans un logiciel de simulation :
 
 - des données inertielles dont l'origine inertielle, la masse et la matrice inertielle
 - des informations pour la visualisation de la pièce (origine de la pièce et modèle 3D)
@@ -138,7 +141,7 @@ _Remarque :_ ne pas effectuer cette démarche pour `stem` et `caster`, nous allo
 
 [[images/tutoriel_3/Urdf_reel_joint.png]]
 
-Un **joint** est l'équivalent d'une liaison en Sciences de l'Ingénieur. On lui donne un nom qui l'identifie de manière unique et un type qui definit ses degrés de liberté.
+Un [**joint**](http://wiki.ros.org/urdf/XML/joint) est l'équivalent d'une liaison en Sciences de l'Ingénieur. On lui donne un nom qui l'identifie de manière unique et un type qui definit ses degrés de liberté.
 
 - l'attribut `origin` définit la position et l'orientation de liaison en coordonnées relatives
 - les attributs `<parent>` et `<child>` définissent les deux pièces liées par le **joint**
@@ -148,6 +151,8 @@ En fonction du type de liaison d'autres attributs peuvent s'ajouter :
 - `<axis>` définit l'axe de rotation d'une liaison pivot
 - `<limit>` peut imposer des limites angulaires ou d'effort par exemple à une liaison (pour simuler un servo qui limite sa rotation à [-π/2;π/2] par exemple)
 
-Une **transmission**
+Une [**transmission**](http://wiki.ros.org/urdf/XML/Transmission)
 
+
+  </p>
 </details>
