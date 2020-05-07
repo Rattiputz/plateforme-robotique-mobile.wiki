@@ -106,7 +106,7 @@ Il s'agit de la plus grande modification du modèle. Les données viennent du fi
 
 ### 1. **Modification des liens**
 
-[[Urdf_reel_lien.png]]
+[[images/tutoriel_3/Urdf_reel_lien.png]]
 
 Un **lien** comporte toutes les données nécessaires à la représentation d'une pièce dans un logiciel de simulation :
 
@@ -127,7 +127,7 @@ _Remarque :_ ne pas effectuer cette démarche pour `stem` et `caster`, nous allo
 
 ### 2. **Modification des joints et transmissions**
 
-[[Urdf_reel_joint.png]]
+[[images/tutoriel_3/Urdf_reel_joint.png]]
 
 Un **joint** est l'équivalent d'une liaison en Sciences de l'Ingénieur. On lui donne un nom qui l'identifie de manière unique et un type qui definit ses degrés de liberté.
 
