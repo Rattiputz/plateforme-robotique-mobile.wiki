@@ -1,4 +1,4 @@
-## Un quoi?
+# Qu'est-ce qu'est un modèle URDF?
 
 La première étape vers le contrôle d'un robot à l'aide de ROS est l'obtention d'un modèle numérique du robot. Nous utiliserons celui-ci pour deux choses principalement :
 
@@ -27,7 +27,7 @@ Le dossier généré par le script contient un modèle urdf complet du robot.
 
 ### Fichiers générés par fusion2urdf
 
-Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il peut être lancé dans Gazebo et RViz), mais nous allons utiliser le code XML utilisé pour mettre à jour notre modèle existant.
+Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il peut être lancé dans Gazebo et RViz), mais nous allons utiliser le code XML généré pour mettre à jour notre modèle existant.
 
 [[images/tutoriel_3/Sortie_plugin.png]]
 
@@ -46,9 +46,38 @@ Chaque fichier a un rôle différent ici :
 - `PRM_components_urdf.gazebo` est l'interface avec Gazebo qui définit les propriétés des composantes actives du robot (capteurs par exemple)
 - `materials.xacro` contient des informations qui définissent les matériaux pour l'apparence
 
-### Adaptation à notre robot
+### Comparaison avec notre robot
 
 Malgré le fait qu'il est possible de charger ce modèle dans Gazebo (les fichiers de lancement étant générés automatiquement), nous n'allons utiliser que le contenu pour mettre à jour le modèle de notre robot. Cette méthode a plusieurs avantages :
 
 1. Tant que la nomenclature est respectée dans Fusion 360, une modification même complexe dans la disposition/géométrie du robot ne génère pas un modèle urdf fautif
-2. Les capteurs et certaines pièces doivent être définis manuellement pour le bon fonctionnement en simulation
+2. Les capteurs et certaines pièces doivent être définis manuellement pour le bon fonctionnement en simulation, d'où une intervention manuelle mène à un modèle plus robuste
+
+Le workspace `prm_ws` créé dans le **Tutoriel 2** contient tous les packages nécessaires à la simulation. Ils sont accessibles dans `/prm_ws/src` et tout travail sur le robot passe par la modification de ces fichiers source.
+Nous allons nous intéresser au package `prm_description`.
+
+[[images/tutoriel_3/Prm_description.png]]
+
+Comme tout autre package il contient :
+
+- un manifeste (ici `package.xml`) qui contient une description, les dépendances et infos générales sur le package
+- des fichiers de lancement dans `prm_description/launch`
+
+Nous retrouvons d'autre part un modèle urdf (défini par `prm_description/meshes` et `prm_description/urdf`), cette fois celui utilisé pour la simulation du robot.
+
+[[images/tutoriel_3/Urdf_reel.png]]
+
+La nomenclature des fichiers a été simplifiée, avec quelques particularités :
+
+- `prm.xacro` contient les **liens**, **joints** et **transmissions** dans l'ordre de `PRM_components_urdf.xacro`
+- `prm.gazebo` contient les données de simulation des capteurs et des roues dans Gazebo
+- `materials.xacro` définit quelques couleurs (pas utilisé)
+- `macros.xacro` définit des macros pour simplifier l'écriture du modèle (pas utilisé)
+
+Le dernier fichier que contient `prm_description` est `prm_reel.xacro`. Celui-ci est identique à `prm.xacro`, sauf que la ligne
+
+`<xacro:include filename="$(find prm_description)/urdf/prm_reel.gazebo" />`
+
+est commentée. Cette modification permet de charger le modèle dans RViz sans utiliser de controlleurs (entité qui communique des données à ROS) simulés. Nous pourrons ainsi écrire nos propres controlleurs pour transmettre à ROS les données des capteurs qui sont physiquement sur le robot.
+
+# 
