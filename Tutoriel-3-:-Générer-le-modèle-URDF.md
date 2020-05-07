@@ -80,4 +80,8 @@ Le dernier fichier que contient `prm_description` est `prm_reel.xacro`. Celui-ci
 
 est commentée. Cette modification permet de charger le modèle dans RViz sans utiliser de controlleurs (entité qui communique des données à ROS) simulés. Nous pourrons ainsi écrire nos propres controlleurs pour transmettre à ROS les données des capteurs qui sont physiquement sur le robot.
 
-# 
+# Mettre à jour le modèle URDF
+## Quelques ressources utiles
+
+- Téléchargement de (Fusion 360)[https://www.autodesk.com/products/fusion-360/students-teachers-educators] pour l'éducation
+- Repository git de (fusion2urdf)[https://github.com/syuntoku14/fusion2urdf]
