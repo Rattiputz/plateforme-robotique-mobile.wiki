@@ -2,17 +2,28 @@
 
 L'installation de ROS amène un [système de fichiers](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem) complexe. Pour le naviguer plus facilement, quelques outils en ligne de commande sont mis à disposition. Nous allons en présenter quelques-uns ici.
 
-## `rospack`
+## Quelques commandes utiles
+
+### `rospack`
 
 `rospack` est un outil d'interaction avec les packages du système ROS. La commande `rospack fin [package_name]` renvoie le chemin d'installation du package souhaité. Si la procédure d'installation documentée ici a bien été suivie, `rospack fin prm_description` devrait renvoyer `~/prm_ws/src/prm_description`. Cette recherche est possible également avec les packages inclus avec l'installation de ROS (`roscpp`, etc.).
 
-## `roscd`
+### `roscd`
 
 `roscd` est l'équivalent de `cd` pour le système de fichiers ROS. `roscd prm_description` équivaut ainsi dans notre cas à `cd ~/prm_ws/src/prm_description`. Il est donc possible de naviguer à tout package correctement déclaré dans ROS.
 
-## `rosls`
+### `rosls`
 
 `rosls` est l'équivalent de `ls` pour le système de fichiers ROS. Cette commande liste le contenu d'un package ROS.
+
+## Gestion des packages
+
+A FAIRE (http://wiki.ros.org/ROS/Tutorials/CreatingPackage, http://wiki.ros.org/ROS/Tutorials/BuildingPackages)
+
+## Les notions de `Node` et `Topic`
+
+(http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes, http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
+
 
 
 # Simulation du robot
