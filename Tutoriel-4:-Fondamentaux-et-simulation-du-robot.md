@@ -32,19 +32,28 @@ Nous allons tout d'abord parler de la simulation dans un environnement virtuel, 
 
 Pour pouvoir simuler l'environnement de façon virtuel, nous allons utiliser Gazebo pour visualiser le robot et RViz pour obtenir les données des capteurs.
 
-Pour lancer ROS, executer
-`roscore`
-dans un nouveau terminal. Cette étape n'est pas strictement nécessaire ici, mais il s'agit d'une bonne pratique pour se préparer au lancement de ROS sur deux machines différentes.
+Pour lancer ROS, exécuter `roscore` dans un nouveau terminal. Cette étape n'est pas strictement nécessaire ici, mais il s'agit d'une bonne pratique pour se préparer au lancement de ROS sur deux machines différentes.
 
-Ensuite, il faut lancer Gazebo pour simuler l'environnement:
-`roslaunch prm_gazebo prm_world.launch`
-`roslaunch` est la commande que nous allons utiliser pour lancer nos propres packages. Une commande simmilaire, `rosrun`, permet de lancer une node à la fois. `prm_gazebo` est le nom du package qu'on utilise ici (il est responsable de lancer la simulation du robot sur Gazebo). `prm_world.launch` est le fichier de lancement, qui lance Gazebo avec une monde simulé prédéfini et insère notre robot dans ce monde.
+### Lancement de Gazebo
 
+Ensuite, il faut lancer Gazebo pour simuler l'environnement: `roslaunch prm_gazebo prm_world.launch`. `roslaunch` est la commande que nous allons utiliser pour lancer nos propres packages. Une commande simmilaire, `rosrun`, permet de lancer une node à la fois. `prm_gazebo` est le nom du package qu'on utilise ici (il est responsable de lancer la simulation du robot sur Gazebo). `prm_world.launch` est le fichier de lancement, qui lance Gazebo avec une monde simulé prédéfini et insère notre robot dans ce monde.
 
+_Remarque :_ pour ne pas se perdre dans les innombrables terminaux, utiliser `ctrl+maj+t` pour ouvrir un nouvel onglet dans une fenêtre de terminal. Cette astuce est particulièrement utile en ssh.
 
-Dans lequel, on peut ajouter différent obstacle et voir l'évolution du robot.
-Puis, il faut lancer rviz:
-`prm_rviz.launch` 
+[[images/tutoriel_4/Sim_gazebo.png]]
+
+Quelques points sont à noter sur le fichier de lancement :
+
+- la ligne `<arg name="world_name" value="$(find prm_gazebo)/worlds/turtlebot_playground.world"/>` précise quel monde est à utiliser. Nous avons choisi le monde par défaut de la plateforme **turtlebot** (qui sert de base à beaucoup d'exemples dans les tutoriels de ROS), mais en commentant cette ligne (et en décommentant la ligne `<!--arg name="world_name" value="$(find prm_gazebo)/worlds/prm.world"/-->`), le modèle 3D d'un garage très vaste est disponible pour tester la navigation autonome (**Attention :** ce monde est très lourd en ressources)
+- `<param name="robot_description" command="$(find xacro)/xacro.py '$(find prm_description)/urdf/prm.xacro'"/>` charge la description du robot obtenue dans le **Tutoriel 3**. En changeant ce chemin, il est facile d'adapter cette simulation à un autre robot ou de simuler l'interaction entre plusieurs robots
+
+Si l'installation a bien été faite, la simulation devrait atteindre 60 fps. Si ce n'est pas le cas, il faut éventuellement suivre les démarches d'installation de Gazebo 9 à nouveau.
+
+### Lancement de RViz
+
+RViz est un logiciel permettant de visualiser les données des capteurs de la plateforme. Nous l'utiliserons à la fois pour visualiser les données pendant la simulation et les essais réels.
+
+Pour lancer RViz, exécuter `prm_rviz.launch` dans un nouvel onglet.
 
 RAJOUTER UNE IMAGE
 
