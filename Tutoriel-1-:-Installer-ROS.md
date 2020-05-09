@@ -99,9 +99,9 @@ Puis avec l'IP trouvée faire:
 
 Étant donné la faible sécurité du réseau de l'école, il est mandatoire de changer le mot de passe pour éviter de donner l'accès root à un inconnu une fois connecté sur le réseau de l'école. Utiliser `sudo raspi-config` puis `Change User Password`.
 
-#### Augmenter la taille de root
+#### Augmenter la taille de PI_ROOT
 
-Sous connection ssh faire `gparted` et augmenter la taille de la deuxième partition où est contenu root.
+Sous connection ssh faire `gparted` et augmenter la taille de la deuxième partition qui contient root.
 
 ### Installation de ROS
 
