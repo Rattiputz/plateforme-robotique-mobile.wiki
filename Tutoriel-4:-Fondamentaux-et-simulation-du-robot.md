@@ -24,8 +24,6 @@ A FAIRE (http://wiki.ros.org/ROS/Tutorials/CreatingPackage, http://wiki.ros.org/
 
 (http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes, http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
 
-
-
 # Simulation du robot
 
 Nous allons tout d'abord parler de la simulation dans un environnement virtuel, c'est à dire sous Gazebo. Dans lequel nous allons pouvoir tester la navigation du robot et voir son comportement.
