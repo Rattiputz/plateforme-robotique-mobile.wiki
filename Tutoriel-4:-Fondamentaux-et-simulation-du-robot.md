@@ -38,7 +38,9 @@ dans un nouveau terminal. Cette étape n'est pas strictement nécessaire ici, ma
 
 Ensuite, il faut lancer Gazebo pour simuler l'environnement:
 `roslaunch prm_gazebo prm_world.launch`
-`roslaunch` est la commande que nous allons utiliser pour lancer nos propres packages. Une commande simmilaire, `rosrun`, permet de lancer une node à la fois.
+`roslaunch` est la commande que nous allons utiliser pour lancer nos propres packages. Une commande simmilaire, `rosrun`, permet de lancer une node à la fois. `prm_gazebo` est le nom du package qu'on utilise ici (il est responsable de lancer la simulation du robot sur Gazebo). `prm_world.launch` est le fichier de lancement, qui lance Gazebo avec une monde simulé prédéfini et insère notre robot dans ce monde.
+
+
 
 Dans lequel, on peut ajouter différent obstacle et voir l'évolution du robot.
 Puis, il faut lancer rviz:
