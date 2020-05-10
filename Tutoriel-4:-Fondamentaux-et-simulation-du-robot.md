@@ -6,7 +6,7 @@ L'installation de ROS amène un [système de fichiers](http://wiki.ros.org/ROS/T
 
 ### `rospack`
 
-`rospack` est un outil d'interaction avec les packages du système ROS. La commande `rospack fin [package_name]` renvoie le chemin d'installation du package souhaité. Si la procédure d'installation documentée ici a bien été suivie, `rospack fin prm_description` devrait renvoyer `~/prm_ws/src/prm_description`. Cette recherche est possible également avec les packages inclus avec l'installation de ROS (`roscpp`, etc.).
+`rospack` est un outil d'interaction avec les packages du système ROS. La commande `rospack find [package_name]` renvoie le chemin d'installation du package souhaité. Si la procédure d'installation documentée ici a bien été suivie, `rospack fin prm_description` devrait renvoyer `~/prm_ws/src/prm_description`. Cette recherche est possible également avec les packages inclus avec l'installation de ROS (`roscpp`, etc.).
 
 ### `roscd`
 
