@@ -4,6 +4,8 @@
   <summary><code>Montrer cette partie</code></summary>
   <p>
 
+- - -
+
 La première étape vers le contrôle d'un robot à l'aide de ROS est l'obtention d'un modèle numérique du robot. Nous utiliserons celui-ci pour deux choses principalement :
 
 - la représentation du robot et des données capteurs dans RViz
@@ -93,6 +95,8 @@ est commentée. Cette modification permet de charger le modèle dans RViz sans u
   <summary><code>Montrer cette partie</code></summary>
   <p>
 
+- - -
+
 ## Quelques ressources utiles
 
 - Téléchargement de [Fusion 360](https://www.autodesk.com/products/fusion-360/students-teachers-educators) pour l'éducation
@@ -110,6 +114,8 @@ Nous supposons également qu'un workspace `prm_ws` a été créé dans `~/` avec
   <summary><code>Montrer cette partie</code></summary>
   <p>
 
+- - -
+
 La première étape est de remplacer les anciens fichiers .stl avec les nouveaux fichiers générés, en particulier lorsque la géométrie ou la position du robot ont changé.
 
 Pour cela, supprimer le contenu de `prm_description/meshes` (en le sauvegardant éventuellement) et le remplacer par le contenu de `PRM_components_urdf_description/meshes`. Veiller à ce que les nouveaux fichiers .stl soient des **binary** (et non pas **ASCII**). La version la plus récente du plugin devrait le faire automatiquement.
@@ -126,6 +132,8 @@ _Remarque :_ le nom des fichiers .stl contient leur numéro de version de Fusion
 <details>
   <summary><code>Montrer cette partie</code></summary>
   <p>
+
+- - -
 
 Il s'agit de la plus grande modification du modèle. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.xacro`.
 
@@ -280,6 +288,8 @@ Il faudra par la suite analyser tous les capteurs pour s'assurer que l'orientati
   <summary><code>Montrer cette partie</code></summary>
   <p>
 
+- - -
+
 Ce fichier gère la représentation des capteurs dans Gazebo. Ainsi il n'est utilisé que lors de la simulation. Les données viennent du fichier `PRM_components_urdf_description/urdf/PRM_components_urdf.gazebo`.
 
 Il suffit de modifier le nom des joints s'ils ont subi des modifications dans `prm.xacro` (notamment `camera_*`, `laser_*` changent de nom avec le numéro de la version sur fusion 360).
@@ -292,6 +302,8 @@ Il suffit de modifier le nom des joints s'ils ont subi des modifications dans `p
 <details>
   <summary><code>Montrer cette partie</code></summary>
   <p>
+
+- - -
 
 Ce fichier gère les controlleurs lors de la simulation. Ainsi il n'est utilisé que lors de la simulation.
 
