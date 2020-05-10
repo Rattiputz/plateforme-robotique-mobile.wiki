@@ -1,5 +1,11 @@
 # Les fondamentaux de ROS
 
+<details>
+  <summary><code>Montrer cette partie</code></summary>
+  <p>
+
+- - -
+
 L'installation de ROS amène un [système de fichiers](http://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem) complexe. Pour le naviguer plus facilement, quelques outils en ligne de commande sont mis à disposition. Nous allons en présenter quelques-uns ici.
 
 ## Quelques commandes utiles
@@ -24,11 +30,26 @@ A FAIRE (http://wiki.ros.org/ROS/Tutorials/CreatingPackage, http://wiki.ros.org/
 
 (http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes, http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
 
+  </p>
+</details>
+
 # Simulation du robot
+
+<details>
+  <summary><code>Montrer cette partie</code></summary>
+  <p>
+
+- - -
 
 Nous allons tout d'abord parler de la simulation dans un environnement virtuel, c'est à dire sous Gazebo. Dans lequel nous allons pouvoir tester la navigation du robot et voir son comportement.
 
 ## Simulation dans un environnement virtuel
+
+<details>
+  <summary><code>Montrer cette partie</code></summary>
+  <p>
+
+- - -
 
 Pour pouvoir simuler l'environnement de façon virtuel, nous allons utiliser Gazebo pour visualiser le robot et RViz pour obtenir les données des capteurs.
 
@@ -65,9 +86,18 @@ Pour visualiser les données du lidar, faire `Add` puis `LaserScan`. Pour obteni
 
 [[images/tutoriel_4/Sim_rviz_laser.png]]
 
+  </p>
+</details>
+
 ## Comment ça marche ?
 
 Nous allons dans cette partie explorer le fonctionnement de la simulation ci-dessus pour comprendre son fonctionnement.
+
+<details>
+  <summary><code>Montrer cette partie</code></summary>
+  <p>
+
+- - -
 
 ### Visualisation des nodes et topics
 
@@ -142,3 +172,8 @@ Dans un nouvel onglet, exécuter `rosrun rqt_tf_tree rqt_tf_tree` (sans fermer l
 
 [[images/tutoriel_4/Rqt_tf_tree.png]]
 
+  </p>
+</details>
+
+  </p>
+</details>
