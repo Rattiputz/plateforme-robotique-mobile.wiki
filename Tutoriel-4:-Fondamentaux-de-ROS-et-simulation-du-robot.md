@@ -102,4 +102,43 @@ Le robot devrait se déplacer en cercle maintenant. Appuyer sur **actualiser** d
 
 [[images/tutoriel_4/Rqt_graph(2).png]]
 
-En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un message à travers le topic `/cmd_vel`. Or dans le modèle de notre robot, nous avons défini que ce topic définit la vitesse de notre robot (INSÉRER REF ICI) : le message est passé à la simulation (la node `/gazebo`) qui gère le modèle du robot. ..
+En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un message à travers le topic `/cmd_vel`. Or dans le modèle de notre robot, nous avons défini que ce topic définit la vitesse de notre robot (INSÉRER REF ICI) : le message est passé à la simulation (la node `/gazebo`) qui gère le modèle du robot. Dans le jargon de ROS, une node au bout d'une flèche est **abonnée** (**subscriber**) et une node qui est l'origine d'une flèche **publie** (**publisher**) un message.
+
+Dernièrement, Gazebo utilise le controlleur différentiel des roues défini dans `/prm_description/urdf/prm.gazebo` pour commander les joints correspondant aux roues gauche et droite :
+
+```xml
+  <gazebo>
+    <plugin name="differential_drive_controller" filename="libgazebo_ros_diff_drive.so">
+      <legacyMode>false</legacyMode>
+      <alwaysOn>true</alwaysOn>
+      <updateRate>20</updateRate>
+      <leftJoint>rev_left</leftJoint>
+      <rightJoint>rev_right</rightJoint>
+      <torque>0.078</torque>
+      <commandTopic>cmd_vel</commandTopic>
+      <odometryTopic>odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <robotBaseFrame>base_link</robotBaseFrame>
+    </plugin>
+  </gazebo>
+```
+
+C'est ici que l'on définit que le topic `/cmd_vel` contient la vitesse du robot. À partir de cette commande, le plugin `differential_drive_controller` effectue les calculs nécessaires pour respecter cette commande.
+
+### L'arbre des transformées `/tf`
+
+Les nodes `/gazebo` et `robot_state_publisher` (INSÉRER REF ICI) envoient tous les deux des messages à RViz de part `/tf`. Il s'agit de l'arbre des transformés, qui définit les transformées nécessaires pour passer d'un repère du modèle urdf à un autre (donc par exemple de pièce en pièce).
+
+Ce topic est particulièrement important parce qu'il calcule de manière dynamique la position et l'orientation ces repères, qui donnent par exemple la position du robot, l'état de ses joints (caméra, roues...) et l'état des capteurs. Si `/tf` ne fonctionne pas correctement, RViz ne pourra pas par exemple déterminer la position des obstacles (que ce soit dans la simulation ou dans le monde réel) par rapport au scan laser.
+
+Nous allons utiliser deux outils pour visualiser ces repères :
+
+- `rqt_tf_tree` qui donne une visualisation en arbre similaire à celle des nodes et topics
+- `TF` dans RViz qui représente les repères de `/tf` dans l'espace
+
+#### Visualisation avec `rqt_tf_tree`
+
+Dans un nouvel onglet, exécuter `rosrun rqt_tf_tree rqt_tf_tree` (sans fermer les fenêtres précédentes). Une nouvelle fenêtre apparaît, et une nouvelle node est ajoutée sur `rqt_graph`, abonnée à `/tf`.
+
+[[Rqt_tf_tree.png]]
+
