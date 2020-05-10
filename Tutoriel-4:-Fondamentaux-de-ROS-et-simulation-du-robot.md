@@ -140,5 +140,5 @@ Nous allons utiliser deux outils pour visualiser ces repères :
 
 Dans un nouvel onglet, exécuter `rosrun rqt_tf_tree rqt_tf_tree` (sans fermer les fenêtres précédentes). Une nouvelle fenêtre apparaît, et une nouvelle node est ajoutée sur `rqt_graph`, abonnée à `/tf`.
 
-[[Rqt_tf_tree.png]]
+[[images/tutoriel_4/Rqt_tf_tree.png]]
 
