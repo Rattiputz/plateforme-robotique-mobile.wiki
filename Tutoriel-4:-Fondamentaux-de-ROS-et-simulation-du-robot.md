@@ -53,8 +53,53 @@ Si l'installation a bien été faite, la simulation devrait atteindre 60 fps. Si
 
 RViz est un logiciel permettant de visualiser les données des capteurs de la plateforme. Nous l'utiliserons à la fois pour visualiser les données pendant la simulation et les essais réels.
 
-Pour lancer RViz, exécuter `prm_rviz.launch` dans un nouvel onglet.
+Pour lancer RViz, exécuter `roslaunch prm_description prm_rviz.launch` dans un nouvel onglet. On notera l'absence du robot : il faut l'ajouter en appuyant sur `Add` puis en sélectionnant `RobotModel`.
 
-RAJOUTER UNE IMAGE
+[[images/tutoriel_4/Ajout_robot.png]]
 
-## Simulation dans un environnement réel 
+Le modèle du robot devrait alors apparaître.
+
+[[images/tutoriel_4/Robot_rviz.png]]
+
+Pour visualiser les données du lidar, faire `Add` puis `LaserScan`. Pour obtenir une image, il faut en plus déplier le menu **LaserScan** et sélectionner le topic `/scan`. Un scan laser 2D devrait alors apparaître.
+
+[[images/tutoriel_4/Sim_rviz_laser.png]]
+
+## Comment ça marche ?
+
+Nous allons dans cette partie explorer le fonctionnement de la simulation ci-dessus pour comprendre son fonctionnement.
+
+### Visualisation des nodes et topics
+
+Lancer dans des onglets différents la simulation prédédente :
+
+- `roscore`
+- `roslaunch prm_gazebo prm_world.launch`
+- `roslaunch prm_description prm_rviz.launch` (en ajoutant le modèle du robot et le scan laser)
+
+Nous allons exécuter une node supplémentaire permettant de visualiser les interactions entre Gazebo et RViz : `rosrun rqt_graph rqt_graph`. Pour plus d'informations sur cet outil, consulter la [page](http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics) du wiki officiel de ROS.
+
+Une nouvelle fenêtre devrait apparaître. Pour visualiser pleinement toutes les interactions, sélectionner `Nodes/Topics (active)` dans le menu déroulant à côté du boutton bleu **actualiser**.
+
+[[images/tutoriel_4/Rqt_graph(1).png]]
+
+Chaque oval est une **node**, et chaque rectangle représente un **topic** ; les flèches indiquent les directions des messages envoyés.
+
+Nous allons publier un message qui contient une vitesse cible du robot. Dans un nouvel onglet du terminal, exécuter :
+
+```bash
+rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.5
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 1.0"
+```
+
+Le robot devrait se déplacer en cercle maintenant. Appuyer sur **actualiser** dans la fenêtre de visualisation maintenant : une nouvelle node et un nouveau topic sont apparus.
+
+[[images/tutoriel_4/Rqt_graph(2).png]]
+
+En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un message à travers le topic `/cmd_vel`. Or dans le modèle de notre robot, nous avons défini que ce topic définit la vitesse de notre robot (INSÉRER REF ICI) : le message est passé à la simulation (la node `/gazebo`) qui gère le modèle du robot. ..
