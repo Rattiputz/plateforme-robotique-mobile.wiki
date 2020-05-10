@@ -1,3 +1,25 @@
+- [Qu'est-ce qu'est un modèle URDF?](#qu-est-ce-qu-est-un-mod-le-urdf-)
+  * [Le modèle 3D](#le-mod-le-3d)
+  * [Structure de l'urdf](#structure-de-l-urdf)
+    + [Fichiers générés par fusion2urdf](#fichiers-g-n-r-s-par-fusion2urdf)
+    + [Comparaison avec notre robot](#comparaison-avec-notre-robot)
+- [Mettre à jour le modèle URDF](#mettre---jour-le-mod-le-urdf)
+  * [Quelques ressources utiles](#quelques-ressources-utiles)
+  * [Prérequis](#pr-requis)
+  * [Mise à jour des .stl](#mise---jour-des-stl)
+  * [Mise à jour de `prm.xacro`](#mise---jour-de--prmxacro-)
+    + [1. **Modification des liens**](#1---modification-des-liens--)
+    + [2. **Modification des joints et transmissions**](#2---modification-des-joints-et-transmissions--)
+    + [3. **Ajouts manuels**](#3---ajouts-manuels--)
+  * [Mise à jour de `prm.gazebo`](#mise---jour-de--prmgazebo-)
+  * [Mise à jour de `prm_control/prm_control.yaml`](#mise---jour-de--prm-control-prm-controlyaml-)
+- [Conclusion](#conclusion)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+
+
 # Qu'est-ce qu'est un modèle URDF?
 
 <details>
