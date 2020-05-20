@@ -24,11 +24,19 @@ L'installation de ROS amène un [système de fichiers](http://wiki.ros.org/ROS/T
 
 ## Gestion des packages
 
-A FAIRE (http://wiki.ros.org/ROS/Tutorials/CreatingPackage, http://wiki.ros.org/ROS/Tutorials/BuildingPackages)
+Pour avoir des instructions complètes sur comment créer un package, veuillez suivre [ce lien](http://wiki.ros.org/ROS/Tutorials/CreatingPackage).
+
+Lorsqu'on créé un package ROS, plusieurs informations sont requises. Celles-ci se trouvent dans le fichier `package.xml` : nom, description, maintenance, dépendances etc. La commande `catkin_make` consulte automatiquement ce fichier pour installer éventuellement les packages manquants.
+
+La structure générale des packages est volontairement assez libre (l'objectif de l'OSRF est un système robuste avec une grande flexibilité). Il existe cependant des bonnes pratiques qui facilitent le développement de robots, par exemple pour [le modèle urdf](https://answers.ros.org/question/12932/best-practice-urdf-descriptions-real-robots-gazebo-plugins-and-dependencies/).
 
 ## Les notions de `Node` et `Topic`
 
-(http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes, http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
+Veuillez consulter le wiki sur les [nodes](http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes) et [topics](http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics) pour avoir une description complète de ces deux notions.
+
+En simplifiant beaucoup l'architecture de ROS, chaque package met à disposition du code qui sera executé par une ou plusieurs **nodes** qui transmettent et reçoivent des informations (**topics**). Nous allons explorer par la suite quelques exemples de nodes et topics.
+
+Il est à noter que cette architecture n'est limitée que par la puissance de calcul attribuée à chaque node, et par la vitesse de transmission des données pour les topics. Elle est donc particulièrement intéressante pour gérer un système de plusieurs unités de calcul séparées, par exemple en attribuant les tâches de gestion complexes à un ordinateur fixe qui donne des ordres à de nombreuses unités mobiles.
 
   </p>
 </details>
