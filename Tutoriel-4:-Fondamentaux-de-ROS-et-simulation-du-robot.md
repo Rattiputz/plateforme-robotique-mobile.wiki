@@ -132,9 +132,9 @@ Le robot devrait se déplacer en cercle maintenant. Appuyer sur **actualiser** d
 
 [[images/tutoriel_4/Rqt_graph(2).png]]
 
-En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un message à travers le topic `/cmd_vel`. Or dans le modèle de notre robot, nous avons défini que ce topic définit la vitesse de notre robot (voir ci-dessous) : le message est passé à la simulation (la node `/gazebo`) qui gère le modèle du robot. Dans le jargon de ROS, une node au bout d'une flèche est **abonnée** (**subscriber**) et une node qui est l'origine d'une flèche **publie** (**publisher**) un message.
+En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un message à travers le topic `/cmd_vel`. Dans le modèle de notre robot ce topic définit la vitesse de notre robot (voir code ci-dessous) : le message est passé à la simulation (la node `/gazebo`) qui gère le modèle du robot. Dans le vocabulaire de ROS, une node au bout d'une flèche est **abonnée** (**subscriber**) et une node qui est l'origine d'une flèche **publie** (**publisher**) un message.
 
-Dernièrement, Gazebo utilise le controlleur différentiel des roues défini dans `/prm_description/urdf/prm.gazebo` pour commander les joints correspondant aux roues gauche et droite :
+Enfin Gazebo utilise le controlleur différentiel des roues défini dans `/prm_description/urdf/prm.gazebo` pour commander les joints correspondant aux roues gauche et droite :
 
 ```xml
   <gazebo>
@@ -153,7 +153,7 @@ Dernièrement, Gazebo utilise le controlleur différentiel des roues défini dan
   </gazebo>
 ```
 
-C'est ici que l'on définit que le topic `/cmd_vel` contient la vitesse du robot. À partir de cette commande, le plugin `differential_drive_controller` effectue les calculs nécessaires pour respecter cette commande en vitesse.
+À partir de cette commande, le plugin `differential_drive_controller` effectue les calculs nécessaires pour respecter cette commande en vitesse.
 
 ### L'arbre des transformées `/tf`
 
@@ -189,6 +189,7 @@ Nous retrouvons ici les repères liés aux liens définis dans le modèle urdf. 
 Certains repères ne correspondent pas à une pièce du robot. Par exemple, `laser` est un repère indépendant de `laser_1`. Cette modification a été opérée pour deux raisons :
 
 - le fabricant du lidar donne l'orientation du repère `laser` pour que le scan 2D soit orienté de la bonne manière. Or `laser_1` a été généré automatiquement et définit la position du lidar sur le robot. Nous ne pouvons pas le modifier (par exemple le tourner, le déplacer) car cela engendrerait un déplacement ou une rotation de la pièce dans notre modèle. Le fait de définir un deuxième repère `laser` nous donne la liberté de le placer au centre du lidar (avec l'orientation précisée par le fabricant, voir figure ci-dessous) sans affecter de pièces du robot.
+
 [[images/tutoriel_4/Rplidar_A1.png]]
 - pour mettre en oeuvre Hector SLAM, un algorithme de SLAM, un prérequis est une transformée directe entre le lien de base et le repère lié au laser. Dans notre cas cette condition ne serait pas vérifiée car `laser_1` est séparé de `base_link` par deux liens.
 
