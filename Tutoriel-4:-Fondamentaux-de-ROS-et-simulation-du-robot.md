@@ -212,8 +212,16 @@ Les repères sont représentes dans l'espace, et les transformées sont tracées
 
 [[images/tutoriel_4/Sim_rviz_camera.png]]
 
+Cette représentation est donc très utile pour l'orientation des capteurs et pour visualiser le fonctionnement des algorithmes de SLAM, qui reposent sur le placement du repère de la carte par rapport au repère d'odométrie.
+
   </p>
 </details>
 
   </p>
 </details>
+
+# Conclusion
+
+ROS est un framework qui unifie les interactions entre les composantes de notre robot. La navigation au sein de ROS est facilitée par les nombreuses commandes qui permettent d'explorer les packages.
+
+Le modèle urdf du robot défini précédemment nous permet une simulation complète du robot dans un environnement virtuel. Le robot est représenté par une succession de repères, statiques ou dynamiques, dont la position est calculée en temps réel.
