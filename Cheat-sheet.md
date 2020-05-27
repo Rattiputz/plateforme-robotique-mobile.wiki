@@ -1,3 +1,5 @@
+Ce guide a été écrit pour la version _v0.1_ de la plateforme robotique mobile.
+
 # Installation de ROS
 
 Sur ordinateur :
@@ -57,4 +59,88 @@ catkin_make -DCMAKE_BUILD_TYPE=Release
 echo "source ~/prm_ws/devel/setup.bash" >> ~/.bashrc
 ```
 
-# 
+# Lancement manuel des différentes fonctionnalités
+
+Chacune des commandes de cette partie doit être executée dans un nouveau terminal (`ctrl+maj+t` permet d'ouvrir un nouvel onglet). Pour automatiser le lancement, il suffit d'ajouter
+
+```xml
+<include file="$(find *nom du package ici*)/launch/*nom du fichier de lancement*.launch"/>
+```
+
+à un fichier de lancement centralisé.
+
+## Lancement de la simulation (Gazebo + RViz)
+
+### Simulation
+
+```bash
+roscore # Obligatoire pour instancier ROS sur plusieurs appareils
+roslaunch prm_gazebo prm_world.launch
+roslaunch prm_rviz.launch
+```
+
+### Controlleurs
+
+En plus de la simulation, lancer :
+
+```bash
+roslaunch prm_control.launch
+```
+
+De nouveaux topics devraient apparaître :
+
+[[images/cheat_sheet/topics_controlleurs.png]]
+
+Les topics `/prm/camera_pan_controller/command` et `/prm/camera_tilt_controller/command` fournissent un objectif d'angle à atteindre pour la tourelle caméra.
+
+## Lancement manuel de l'acquisition Lidar
+
+Pour déclarer le port USB du Lidar (selon le [wiki](https://github.com/robopeak/rplidar_ros/wiki) fourni par le fabricant) :
+
+```bash
+sudo chmod 666 /dev/ttyUSB0
+```
+
+Pour visualiser les données :
+
+```bash
+roscore
+roslaunch prm_lidar view_rplidar.launch
+```
+
+## Navigation du robot
+
+```bash
+roscore
+roslaunch prm_gazebo prm_world.launch
+```
+
+### Navigation manuelle
+
+En plus de la simulation, lancer :
+
+```bash
+roslaunch prm_navigation prm_teleop.launch
+```
+
+Le robot devient controlable par le clavier.
+
+### Navigation automatique (SLAM)
+
+En plus de la simulation, lancer :
+
+- gmapping :
+
+```bash
+roslaunch prm_navigation gmapping_demo.launch
+roslaunch prm_description prm_rviz_gmapping.launch
+```
+
+- hector SLAM :
+
+```bash
+roslaunch hector_slam_launch tutorial.launch
+```
+
+Dans les deux cas, RViz permet de fixer un point associé à un vecteur à atteindre par le robot (option **2D Nav Goal**).
+
