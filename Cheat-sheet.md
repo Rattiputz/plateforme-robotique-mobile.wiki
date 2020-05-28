@@ -144,3 +144,19 @@ roslaunch hector_slam_launch tutorial.launch
 
 Dans les deux cas, RViz permet de fixer un point associé à un vecteur à atteindre par le robot (option **2D Nav Goal**).
 
+Il est également possible de charger une carte de l'environnement et de naviguer à l'aide de celle-ci (avec amcl) : en plus de la simulation, lancer
+
+```bash
+roslaunch prm_navigation amcl_demo.launch
+roslaunch prm_description prm_rviz_amcl.launch
+```
+
+Par défaut la carte sera `/prm_navigation/maps/test_map.yaml`.
+
+# Enrgistrer une carte
+
+Cette commande permet d'enregistrer une carte présente sur le _map server_, après exploration d'un environnement :
+
+```bash
+rosrun map_server map_saver -f ~/prm_ws/src/prm_navigation/maps/*nom de la carte ici*
+```
