@@ -160,3 +160,7 @@ Cette commande permet d'enregistrer une carte présente sur le _map server_, apr
 ```bash
 rosrun map_server map_saver -f ~/prm_ws/src/prm_navigation/maps/*nom de la carte ici*
 ```
+
+# Recap
+
+[[images/cheat_sheet/Recap.png]]
