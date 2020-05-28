@@ -89,7 +89,7 @@ roslaunch prm_control.launch
 
 De nouveaux topics devraient apparaître :
 
-[[images/cheat_sheet/topics_controlleurs.png]]
+[[images/cheat_sheet/Topics_controlleurs.png]]
 
 Les topics `/prm/camera_pan_controller/command` et `/prm/camera_tilt_controller/command` fournissent un objectif d'angle à atteindre pour la tourelle caméra.
 
