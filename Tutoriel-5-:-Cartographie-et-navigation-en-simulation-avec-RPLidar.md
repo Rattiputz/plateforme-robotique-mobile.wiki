@@ -89,7 +89,7 @@ Dans la simulation avec gmapping les paramètres de la cartographie sont déterm
 </launch>
 ```
 
-Dans les versions ultérieures (_v1.1_) les paramètres de navigation ont été adapté en fonction de l'algorithme. Le point fort de Hector SLAM est la grande fréquence d'actualisation (il faut moins de passages sur les points de données), alors que le Gmapping est plus gourmand en ressources (il faut lire plus souvent les points de données).
+Dans les versions ultérieures (_v0.2_) les paramètres de navigation ont été adapté en fonction de l'algorithme. Le point fort de Hector SLAM est la grande fréquence d'actualisation (il faut moins de passages sur les points de données), alors que le Gmapping est plus gourmand en ressources (il faut lire plus souvent les points de données).
 
 La documentation du plugin `slam_gmapping` est disponible [ici](http://wiki.ros.org/gmapping).
 
