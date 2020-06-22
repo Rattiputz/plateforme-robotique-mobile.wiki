@@ -61,7 +61,7 @@ sudo reboot
 ```
 #### Rasbian Buster
 
-Il faut télécharger [Rasbian Buster with desktop](https://www.raspberrypi.org/downloads/raspbian/). Puis le flasher sur une carte SD à l'aide d'un outil dédié tel que BalenaEtcher. Ensuite, enregistrer le dossier /boot et /rootfs/lib/module de l'image Rasbian dans un autre dossier à part.
+Il faut télécharger [Rasbian Buster with desktop](https://www.raspberrypi.org/downloads/raspbian/). Puis le flasher sur une carte SD à l'aide d'un outil dédié tel que BalenaEtcher. Ensuite, enregistrer le dossier `/boot` et `/rootfs/lib/modules` de l'image Rasbian dans un autre dossier à part.
 
 #### Ubuntu
 
