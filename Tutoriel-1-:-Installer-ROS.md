@@ -46,6 +46,12 @@ sudo apt-get install ros-kinetic-tf-conversions
 ```
 Pour vérifier le bon fonctionnement de ROS lancer `roscore` dans un terminal. Puis vérifier le bon fonctionnement de gazebo en exécutant `gazebo` dans un terminal.
 
+Certains outils sont également nécessaires (sur ordinateur comme sur Raspberry Pi) :
+
+```bash
+sudo apt-get install git gnome-terminal gparted catkin
+```
+
 ## Installation de ROS sur une Raspberry Pi 4
 ### Installation d'Ubuntu 16.04 Mate
 
