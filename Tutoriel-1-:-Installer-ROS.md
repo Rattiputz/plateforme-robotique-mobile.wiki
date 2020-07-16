@@ -49,7 +49,7 @@ Pour vérifier le bon fonctionnement de ROS lancer `roscore` dans un terminal. P
 Certains outils sont également nécessaires (sur ordinateur comme sur Raspberry Pi) :
 
 ```bash
-sudo apt-get install git gnome-terminal gparted catkin
+sudo apt-get install git gnome-terminal gparted
 ```
 
 ## Installation de ROS sur une Raspberry Pi 4
