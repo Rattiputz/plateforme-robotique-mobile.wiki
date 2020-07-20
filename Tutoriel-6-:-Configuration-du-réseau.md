@@ -1,0 +1,70 @@
+# Introduction
+
+ROS propose un uniformisé pour effectuer les instructions passées au système (**Nodes** et **Topics**). Mais ce système n'est pas obligatoirement limité à une machine : plusieurs ordinateurs peuvent opérer sur le même réseau ROS. Nous allons voir ici les étapes pour configurer notre robot pour permettre la communication entre la Raspberry Pi, un autre système ROS (un ordinateur avec Ubuntu 16.04 par exemple) et un microprocesseur (sans ROS).
+
+# Relier deux systèmes ROS
+
+Tout d'abord il faut déterminer l'adresse IP de nos deux ordinateurs. Nous pouvons le faire avec la commande
+
+```bash
+ifconfig
+```
+
+Chaque robot aura une adresse IP fixe (donc connue). Nous allons donner un nom à ces adresses pour ne pas avoir à les écrire à chaque fois (la démarche automatisée se trouve à la fin du tutoriel) :
+
+```bash
+sudo nano /etc/hosts # Editeur de texte en fenêtre de commande
+```
+
+puis ajouter :
+
+```bash
+# Adresses IP ROS
+*IP de l'ordinateur*       pc-ros1
+*IP de la rasperry*        raspberry-ros1
+```
+
+Les noms ci-dessus sont modifiables et l'intérêt est de donner des noms significatifs aux adresses IP. Ces modifications sont à effectuer sur le robot et sur ordinateur.
+
+Maintenant il faut configurer ROS afin de définir qui est maître ou esclave. Dans notre exemple, le maître sera l'ordinateur et l'esclave la Raspberry Pi (donc notre robot). Sur l'ordinateur, ajouter à `~/.bashrc` :
+
+```bash
+# Definition maitre - esclave
+export ROS_HOSTNAME=pc-ros
+export ROS_MASTER_URI=http://pc-ros:11311
+```
+
+Sur la Raspberry, ajouter à `~/.bashrc` :
+
+```bash
+# Definition maitre - esclave
+export ROS_HOSTNAME=raspberry-1
+export ROS_MASTER_URI=http://pc-ros:11311
+```
+
+Le fichier `~/.bashrc` est executé au démarrage de la fenêtre de commande. Il faut donc fermer la fenêtre de commande puis l'ouvrir pour tester si tout fonctionne correctement.
+Sur les deux systèmes, utiliser `ping rasperry-ros1` (respectivement `ping pc-ros1`) pour vérifier que les adresses IP soient les bonnes. Ensuite, sur le maître lancer dans deux onglets différents :
+
+```bash
+roscore
+rostopic pub /test std_msgs/Float32 5.0
+```
+
+Sur la Raspberry la commande `rostopic echo /test` devrait alors renvoyer la valeur `5.0`.
+
+**Remarque : ** pour utiliser ROS sur un des systèmes configurés, il faut commenter les lignes
+
+```bash
+export ROS_HOSTNAME=pc-ros
+export ROS_MASTER_URI=http://pc-ros:11311
+```
+
+de `~/.bashrc` de l'ordinateur en question (sinon `roscore` renvoit un message d'erreur).
+
+# Relier une Raspberry Pi à un microprocesseur
+
+Nous n'allons pas utiliser ROS sur le microprocesseur. Il est donc nécessaire d'établir une connexion série (UART dans notre cas).
+
+Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microprocesseur. S'agissant d'une liaison asynchrone (pas de clock qui synchronise l'envoi des données) une broche de transmission (**Tx**) de la Raspberry Pi est reliée à une broche de réception (**Rx**) du microcontrôleur, et vice-versa.
+
+Sur la Raspberry Pi nous avons sélectionné le port UART5 pour transmettre les données (broches 32 et 33). Or par défaut seul le port UART0 est configuré en UART, il faut donc configurer le port UART5.
