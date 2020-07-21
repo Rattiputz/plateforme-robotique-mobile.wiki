@@ -125,3 +125,9 @@ sudo apt-get -y install python-rosdep
 sudo rosdep init
 rosdep update
 ```
+
+Certains packages ne viennet pas de base avec ROS :+1: 
+
+```bash
+sudo apt-get install ros-kinetic-turtlebot
+```
