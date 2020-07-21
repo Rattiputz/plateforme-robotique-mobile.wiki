@@ -129,5 +129,5 @@ rosdep update
 Certains packages ne viennet pas de base avec ROS :+1: 
 
 ```bash
-sudo apt-get install ros-kinetic-turtlebot
+sudo apt-get install ros-kinetic-turtlebot ros-kinetic-gmapping
 ```
