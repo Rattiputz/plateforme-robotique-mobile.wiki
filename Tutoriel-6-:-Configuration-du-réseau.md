@@ -68,3 +68,10 @@ Nous n'allons pas utiliser ROS sur le microprocesseur. Il est donc nécessaire d
 Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microprocesseur. S'agissant d'une liaison asynchrone (pas de clock qui synchronise l'envoi des données) une broche de transmission (**Tx**) de la Raspberry Pi est reliée à une broche de réception (**Rx**) du microcontrôleur, et vice-versa.
 
 Sur la Raspberry Pi nous avons sélectionné le port UART5 pour transmettre les données (broches 32 et 33). Or par défaut seul le port UART0 est configuré en UART, il faut donc configurer le port UART5.
+
+Pour cela, il faut ajouter une ligne à `/boot/config.txt` :
+
+```bash
+# Enable UART
+dtoverlay=uart5
+```
