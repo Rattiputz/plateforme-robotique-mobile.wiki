@@ -129,7 +129,7 @@ rosdep update
 Certains packages ne viennet pas de base avec ROS :
 
 ```bash
-sudo apt-get install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
+sudo apt-get -y install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
 sudo apt-get -y install ros-kinetic-gmapping
 sudo apt-get -y install ros-kinetic-turtlebot
 sudo apt-get -y install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
