@@ -38,7 +38,7 @@ sudo apt-get -y install ros-kinetic-ros-control ros-kinetic-ros-controllers
 De plus, il est nécessaire d'installer d'autres packages pour respectivement le bon lancement de rviz, le gmapping, le contrôle du robot au clavier, la navigation autonome et hectorSLAM:
 
 ```bash
-sudo apt-get install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
+sudo apt-get -y install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
 sudo apt-get -y install ros-kinetic-gmapping
 sudo apt-get -y install ros-kinetic-turtlebot
 sudo apt-get -y install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
