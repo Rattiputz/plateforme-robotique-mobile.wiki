@@ -62,10 +62,19 @@ export ROS_MASTER_URI=http://pc-ros:11311
 de `~/.bashrc` de l'ordinateur en question (sinon `roscore` renvoit un message d'erreur).
 
 # Relier une Raspberry Pi à un microprocesseur
+## Bases de la communication série sur Raspberry Pi
 
 Nous n'allons pas utiliser ROS sur le microprocesseur. Il est donc nécessaire d'établir une connexion série (UART dans notre cas).
 
 Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microprocesseur. S'agissant d'une liaison asynchrone (pas de clock qui synchronise l'envoi des données) une broche de transmission (**Tx**) de la Raspberry Pi est reliée à une broche de réception (**Rx**) du microcontrôleur, et vice-versa.
+
+Chaque voie de communication est répertoriée dans le dossier `/dev` du système de fichier Linux. La commande `ls /dev`  affiche :
+
+[[tutoriel_5/ls_dev.png]]
+
+Ici `ttyAMA0` et `ttyAMA1` nous intéressent tout particulièrement puisque ces ports correspondent à des liaisons série.
+
+## Mise en oeuvre sur le robot
 
 Sur la Raspberry Pi nous avons sélectionné le port UART5 pour transmettre les données (broches 32 et 33). Or par défaut seul le port UART0 est configuré en UART, il faut donc configurer le port UART5.
 
