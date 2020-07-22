@@ -95,7 +95,7 @@ Tout d'abord il faut activer un port à la fois (`dtoverlay=uart3` puis `dtoverl
 Nous allons utiliser le paramètre **KERNELS** (ici `"fe201a00"`) du parent pour identifier le port série (ici uart5). Puis, en utilisant la commande `sudo nano /etc/udev/rules.d/00-my.rules`, nous allons ajouter des liens symboliques aux ports série :
 
 ```bash
-SUBSYSTEM=="tty", KERNELS=="fe201a00.serial", SYMLINK+="ttyAMA_com_gps"
+SUBSYSTEM=="tty", KERNELS=="fe201600.serial", SYMLINK+="ttyAMA_com_gps"
 SUBSYSTEM=="tty", KERNELS=="fe201a00.serial", SYMLINK+="ttyAMA_com_uc"
 ```
 
