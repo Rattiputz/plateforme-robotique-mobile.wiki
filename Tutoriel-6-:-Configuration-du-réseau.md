@@ -82,5 +82,21 @@ Pour cela, il faut ajouter une ligne à `/boot/config.txt` :
 
 ```bash
 # Enable UART
-dtoverlay=uart5
+dtoverlay=uart3 # GPS
+dtoverlay=uart5 # uC
 ```
+
+Les ports série sont alors activés, mais leur nom n'est pas fixé : `ttyAMA1` et `ttyAMA2` doivent d'abord être associés à des liens symboliques (**symlink**) afin de les utiliser de manière fiable. Pour cela, nous allons créer une règle pour le gestionnaire des appareils (**/dev**).
+
+Tout d'abord il faut activer un port à la fois (`dtoverlay=uart3` puis `dtoverlay=uart5`) et récupérer les propriétés de ces ports avec `udev adm info --name=/dev/ttyAMA*insérer numéro ici* --attribute-walk` :
+
+[[tutoriel_6/Udev_info.png]]
+
+Nous allons utiliser le paramètre **KERNELS** (ici `"fe201a00"`) du parent pour identifier le port série (ici uart5). Puis, en utilisant la commande `sudo nano /etc/udev/rules.d/00-my.rules`, nous allons ajouter des liens symboliques aux ports série :
+
+```bash
+SUBSYSTEM=="tty", KERNELS=="fe201a00.serial", SYMLINK+="ttyAMA_com_gps"
+SUBSYSTEM=="tty", KERNELS=="fe201a00.serial", SYMLINK+="ttyAMA_com_uc"
+```
+
+Dernièrement ces modifications peuvent être appliquées en effectuant `sudo udevadm trigger`. Pour vérifier que les liens symboliques sont fonctionnelles, utiliser `ls -l /dev/ttyAMA*`. Les nouveaux liens devraient apparaître dans la liste des ports.
