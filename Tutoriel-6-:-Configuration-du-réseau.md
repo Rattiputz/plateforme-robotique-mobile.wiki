@@ -101,3 +101,6 @@ SUBSYSTEM=="tty", KERNELS=="fe201a00.serial", SYMLINK+="ttyAMA_com_uc"
 ```
 
 Dernièrement ces modifications peuvent être appliquées en effectuant `sudo udevadm trigger`. Pour vérifier que les liens symboliques sont fonctionnelles, utiliser `ls -l /dev/ttyAMA*`. Les nouveaux liens devraient apparaître dans la liste des ports.
+
+## Réception de messsages sur Raspberry Pi
+
