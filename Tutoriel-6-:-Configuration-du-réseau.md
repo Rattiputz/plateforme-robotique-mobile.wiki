@@ -70,7 +70,7 @@ Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microp
 
 Chaque voie de communication est répertoriée dans le dossier `/dev` du système de fichier Linux. La commande `ls /dev`  affiche :
 
-[[images/tutoriel_6/ls_dev.png]]
+[[images/tutoriel_6/Ls_dev.png]]
 
 Ici `ttyAMA0` et `ttyAMA1` nous intéressent tout particulièrement puisque ces ports correspondent à des liaisons série.
 
