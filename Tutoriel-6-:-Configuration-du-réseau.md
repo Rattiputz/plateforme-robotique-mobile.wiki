@@ -4,7 +4,7 @@ ROS propose un uniformisé pour effectuer les instructions passées au système 
 
 # Relier deux systèmes ROS
 
-Tout d'abord il faut déterminer l'adresse IP de nos deux ordinateurs. Nous pouvons le faire avec la commande
+Tout d'abord il faut déterminer l'adresse IP de notre ordinateur. Nous pouvons le faire avec la commande
 
 ```bash
 ifconfig
