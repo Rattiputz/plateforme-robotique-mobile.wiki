@@ -52,7 +52,7 @@ rostopic pub /test std_msgs/Float32 5.0
 
 Sur la Raspberry la commande `rostopic echo /test` devrait alors renvoyer la valeur `5.0`.
 
-**Remarque : ** pour utiliser ROS sur un des systèmes configurés, il faut commenter les lignes
+**Remarque :** pour utiliser ROS sur un des systèmes configurés, il faut commenter les lignes
 
 ```bash
 export ROS_HOSTNAME=pc-ros
