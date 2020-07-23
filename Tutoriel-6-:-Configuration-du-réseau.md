@@ -108,3 +108,29 @@ Dernièrement ces modifications peuvent être appliquées en effectuant `sudo ud
 
 ## Réception de messsages sur Raspberry Pi
 
+Nous allons interfacer le port série uart5 avec un script qui passera l'information dans le bon format à ROS. À cette fin n'importe quel langage de programmation qui a des bibliothèques pour interfacer avec un port série et ROS, nous utiliserons le python dans cet exemple. Le script suivant ouvre une connection série simple :
+
+```python
+import serial
+from time import sleep
+
+ser = serial.Serial ("/dev/ttyAMA_com_uc", 9600)    #ouverture du port
+
+while True:
+    received_data = ser.read()              #lecture du port serie
+    sleep(0.03)
+    data_left = ser.inWaiting()             #verification du dernier octet
+    received_data += ser.read(data_left)
+    print (received_data)                   #impression des donnees
+```
+
+Pour envoyer des données, la commande `serial.write()` peut être utilisée :
+
+```python
+import serial
+from time import sleep
+
+ser = serial.Serial("/dev/ttyAMA_com_uc",9600)
+ser.write("Hello World")
+```
+
