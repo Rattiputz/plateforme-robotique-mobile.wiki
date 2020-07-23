@@ -70,7 +70,7 @@ Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microp
 
 Chaque voie de communication est répertoriée dans le dossier `/dev` du système de fichier Linux. La commande `ls /dev`  affiche :
 
-[[tutoriel_5/ls_dev.png]]
+[[images/tutoriel_6/ls_dev.png]]
 
 Ici `ttyAMA0` et `ttyAMA1` nous intéressent tout particulièrement puisque ces ports correspondent à des liaisons série.
 
@@ -90,7 +90,7 @@ Les ports série sont alors activés, mais leur nom n'est pas fixé : `ttyAMA1` 
 
 Tout d'abord il faut activer un port à la fois (`dtoverlay=uart3` puis `dtoverlay=uart5`) et récupérer les propriétés de ces ports avec `udev adm info --name=/dev/ttyAMA*insérer numéro ici* --attribute-walk` :
 
-[[tutoriel_6/Udev_info.png]]
+[[images/tutoriel_6/Udev_info.png]]
 
 Nous allons utiliser le paramètre **KERNELS** (ici `"fe201a00"`) du parent pour identifier le port série (ici uart5). Puis, en utilisant la commande `sudo nano /etc/udev/rules.d/00-my.rules`, nous allons ajouter des liens symboliques aux ports série :
 
