@@ -3,6 +3,7 @@
 ROS propose un uniformisé pour effectuer les instructions passées au système (**Nodes** et **Topics**). Mais ce système n'est pas obligatoirement limité à une machine : plusieurs ordinateurs peuvent opérer sur le même réseau ROS. Nous allons voir ici les étapes pour configurer notre robot pour permettre la communication entre la Raspberry Pi, un autre système ROS (un ordinateur avec Ubuntu 16.04 par exemple) et un microprocesseur (sans ROS).
 
 # Relier deux systèmes ROS
+## Détail de la démarche
 
 Tout d'abord il faut déterminer l'adresse IP de notre ordinateur. Nous pouvons le faire avec la commande
 
@@ -10,7 +11,7 @@ Tout d'abord il faut déterminer l'adresse IP de notre ordinateur. Nous pouvons 
 ifconfig
 ```
 
-Chaque robot aura une adresse IP fixe (donc connue). Nous allons donner un nom à ces adresses pour ne pas avoir à les écrire à chaque fois (la démarche automatisée se trouve à la fin du tutoriel) :
+Chaque robot aura une adresse IP fixe (donc connue). Nous allons donner un nom à ces adresses pour ne pas avoir à les écrire à chaque fois :
 
 ```bash
 sudo nano /etc/hosts # Editeur de texte en fenêtre de commande
@@ -52,7 +53,7 @@ rostopic pub /test std_msgs/Float32 5.0
 
 Sur la Raspberry la commande `rostopic echo /test` devrait alors renvoyer la valeur `5.0`.
 
-**Remarque :** pour utiliser ROS sur un des systèmes configurés, il faut commenter les lignes
+_Remarque :_ pour utiliser ROS sur un des systèmes configurés, il faut commenter les lignes
 
 ```bash
 export ROS_HOSTNAME=pc-ros
@@ -76,7 +77,7 @@ Ici `ttyAMA0` et `ttyAMA1` nous intéressent tout particulièrement puisque ces 
 
 ## Mise en oeuvre sur le robot
 
-Sur la Raspberry Pi nous avons sélectionné le port UART5 pour transmettre les données (broches 32 et 33). Or par défaut seul le port UART0 est configuré en UART, il faut donc configurer le port UART5.
+Sur la Raspberry Pi nous avons sélectionné le port UART5 pour transmettre les données (broches 32 et 33). Or par défaut seul le port UART0 est configuré en UART, il faut donc configurer les ports UART3 et UART5.
 
 Pour cela, il faut ajouter une ligne à `/boot/config.txt` :
 
