@@ -67,7 +67,11 @@ de `~/.bashrc` de l'ordinateur en question (sinon `roscore` renvoit un message d
 
 Nous n'allons pas utiliser ROS sur le microprocesseur. Il est donc nécessaire d'établir une connexion série (UART dans notre cas).
 
-Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microprocesseur. S'agissant d'une liaison asynchrone (pas de clock qui synchronise l'envoi des données) une broche de transmission (**Tx**) de la Raspberry Pi est reliée à une broche de réception (**Rx**) du microcontrôleur, et vice-versa.
+Un port UART ne nécessite que deux broches sur la Raspberry Pi et sur le microprocesseur. S'agissant d'une liaison asynchrone (pas de clock qui synchronise l'envoi des données) une broche de transmission (**Tx**) de la Raspberry Pi est reliée à une broche de réception (**Rx**) du microcontrôleur, et vice-versa. Il est possible d'obtenir la configuration de chaque port avec la commande `dtoverlay -h uart*numéro d'UART*` :
+
+[[images/tutoriel_6/Config_uart.png]]
+
+Pour plus d'informations, utiliser `nano /boot/overlays/README`. Les fonctions alternatives des pins de la Raspberry peuvent être affichéesavec `raspi-gpio funcs`.
 
 Chaque voie de communication est répertoriée dans le dossier `/dev` du système de fichier Linux. La commande `ls /dev`  affiche :
 
