@@ -1,3 +1,5 @@
+## Création
+
 Pour pouvoir simuler et commander un robot il faut tout d'abord, créer un workspace où le modèle du robot est défini. Nous allons suivre le [tutoriel](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment) défini sur le wiki de ROS. Pour créer un nouveau workspace il suffit d'exécuter ses lignes sur un terminal:
 
 ```bash
@@ -27,3 +29,11 @@ echo "source ~/prm_ws/devel/setup.bash" >> ~/.bashrc
 ```
 
 **Important :** ne pas utiliser `sudo` pour exécuter ces commandes, ce qui aurait pour conséquence de rendre le workspace inaccessible par ROS, qui n'utilise pas systématiquement `sudo`.
+
+## Explication
+
+Avec les démarches ci-dessus nous avons créé un workspace, c'est-à-dire :
+
+- nous avons répertoire de travail sur le disque, identique sur l'ordinateur et notre robot. Il nous permet d'exécuter des programmes sur l'ordinateur ou le robot pour la mise en oeuvre de la navigation, des capteurs etc.
+- le workspace est accessible de partout dans le système. Comme nous exécutons `source ~/.../devel/setup.bash` à chaque ouverture de terminal, ROS connait la localisation de notre workspace sur le disque à tout moment, et sur chaque ordinateur sur lequel est installé ce même workspace. Nous pouvons ainsi exécuter nos programmes sur l'ordinateur de notre choix dans différents scénarios (robot esclave d'un ordinateur sur le réseau ; 1 robot maître, plusieurs robots esclaves etc.)
+- il est facile d'actualiser nos programmes. Il suffit d'actualiser `/src` dans chaque workspace pour que tous les ordinateurs aient la version la plus récente du travail effectué
