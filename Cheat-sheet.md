@@ -1,4 +1,4 @@
-Ce guide a été écrit pour la version _v0.1_ de la plateforme robotique mobile.
+Ce guide a été écrit pour la version _v0.1_ de la plateforme robotique mobile. (COMMANDES À ACTUALISER)
 
 # Installation de ROS
 
