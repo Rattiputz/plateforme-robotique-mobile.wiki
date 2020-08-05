@@ -37,20 +37,20 @@ Le plugin fusion2urdf génère directement un modèle urdf prêt à l'emploi (il
 
 [[images/tutoriel_3/Sortie_plugin.png]]
 
-Le dossier meshes contient les fichiers .stl (format standard industriel pour corps volumétriques) qui composent le modèle 3D du robot.
+Le dossier meshes contient les fichiers `.stl` (format standard industriel pour corps volumétriques) qui composent le modèle 3D du robot.
 
 [[images/tutoriel_3/Meshes_urdf.png]]
 
-Ces corps ne constituent pas en eux-mêmes un robot : les fichiers .stl ne contiennent pas d'informations sur la manière de les _joindre_ ; c'est le rôle de l'urdf.
+Ces corps ne constituent pas en eux-mêmes un robot : les fichiers `.stl` ne contiennent pas d'informations sur la manière de les _joindre_ ; c'est le rôle de l'urdf.
 
 [[images/tutoriel_3/Contenu_urdf.png]]
 
 Chaque fichier a un rôle différent ici :
 
-- `PRM_components_urdf.xacro` contient l'information sur les **liens** (`link` en anglais), les pièces du robot (le nom peut pretter à confusion). Ces **liens** sont reliés par des **joints**, ce qui permet de définir la géometrie du robot
-- `PRM_components_urdf.trans` introduit la notion de **transmission**. Il s'agit d'interfaces avec les logiciels de simulation qui permettent d'imposer par exemple des forces ou des vitesses à des liaisons afin d'animer le robot
-- `PRM_components_urdf.gazebo` est l'interface avec Gazebo qui définit les propriétés des composantes actives du robot (capteurs par exemple)
-- `materials.xacro` contient des informations qui définissent les matériaux pour l'apparence
+- `PRM_components_urdf.xacro` contient l'information sur les **liens** (`link` en anglais), les pièces du robot (le nom peut prêter à confusion). Ces **liens** sont reliés par des **joints** (`joint`, l'équivalent d'une liaison), ce qui permet de définir la géometrie du robot
+- `PRM_components_urdf.trans` introduit la notion de **transmission**. Il s'agit d'interfaces avec les logiciels de simulation qui permettent d'imposer par exemple des forces ou des vitesses à des liaisons afin d'animer le robot (par exemple la liaison entre le corps du robot et une roue)
+- `PRM_components_urdf.gazebo` est l'interface avec Gazebo (logiciel de simulation) qui définit les propriétés des composantes actives du robot (capteurs par exemple)
+- `materials.xacro` contient des informations qui définissent les matériaux pour l'apparence dans la simulation
 
 ### Comparaison avec notre robot
 
