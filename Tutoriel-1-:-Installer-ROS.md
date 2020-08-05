@@ -6,7 +6,7 @@ Nous allons sur ce sujet définir comment installer ROS sur un ordinateur et sur
 
 Nous allons dans ce tutoriel suivre l'[installation du site officiel](http://wiki.ros.org/kinetic/Installation/Ubuntu) dans lequel nous allons installer seulement ROS Kinetic. Pour pouvoir installer après Gazebo 9 qui nous permet une utilisation multi-coeurs que ne possède pas la version par défaut.
 
-Code :
+Pour cela, exécuter les commandes suivantes :
 
 ```bash
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
@@ -21,7 +21,8 @@ sudo rosdep init
 rosdep update
 ```
 
-Ensuite, nous installons Gazebo 9 et différents packages en suivant [la mise à jour des packages](http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install) et [l'installation des différents packages](https://medium.com/@abhiksingla10/setting-up-ros-kinetic-and-gazebo-8-or-9-70f2231af21a):
+Ceci permet d'ajouter les packages ROS à la liste des packages de notre système et permet d'installer la version de base de ROS.
+Ensuite, nous installons Gazebo 9 et différents packages en suivant [la mise à jour des packages](http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install) et [l'installation des différents packages](https://medium.com/@abhiksingla10/setting-up-ros-kinetic-and-gazebo-8-or-9-70f2231af21a) :
 
 ```bash
 sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
@@ -35,6 +36,8 @@ sudo apt-get -y install ros-kinetic-gazebo9-ros ros-kinetic-kdl-conversions ros-
 sudo apt-get -y install ros-kinetic-ros-control ros-kinetic-ros-controllers
 ```
 
+Ces packages seraient aussi installés avec le package `ros-kinetic-desktop-full`, à l'exception de gazebo9 (d'où l'installation manuelle).
+
 De plus, il est nécessaire d'installer d'autres packages pour respectivement le bon lancement de rviz, le gmapping, le contrôle du robot au clavier, la navigation autonome et hectorSLAM:
 
 ```bash
@@ -44,6 +47,7 @@ sudo apt-get -y install ros-kinetic-turtlebot
 sudo apt-get -y install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
 sudo apt-get -y install ros-kinetic-tf-conversions
 ```
+
 Pour vérifier le bon fonctionnement de ROS lancer `roscore` dans un terminal. Puis vérifier le bon fonctionnement de gazebo en exécutant `gazebo` dans un terminal.
 
 Certains outils sont également nécessaires (sur ordinateur comme sur Raspberry Pi) :
@@ -51,6 +55,8 @@ Certains outils sont également nécessaires (sur ordinateur comme sur Raspberry
 ```bash
 sudo apt-get install -y git gnome-terminal gparted
 ```
+
+Gparted nous permet de partitionner des disques (pour agrandir notamment la partition de données de la Raspberry), et gnome-terminal permettra d'ouvrir plusieurs terminaux sur la même connexion ssh.
 
 ## Installation de ROS sur une Raspberry Pi 4
 ### Installation d'Ubuntu 16.04 Mate
@@ -67,11 +73,11 @@ sudo reboot
 ```
 #### Rasbian Buster
 
-Il faut télécharger [Rasbian Buster with desktop](https://www.raspberrypi.org/downloads/raspbian/). Puis le flasher sur une carte SD à l'aide d'un outil dédié tel que BalenaEtcher. Ensuite, enregistrer le dossier `/boot` et `/rootfs/lib/modules` de l'image Rasbian dans un autre dossier à part.
+Il faut télécharger [Rasbian Buster with desktop](https://www.raspberrypi.org/downloads/raspbian/). Puis le flasher sur une carte SD à l'aide d'un outil dédié tel que BalenaEtcher. Ensuite, sauvegarder le dossier `/boot` et `/rootfs/lib/modules` de l'image Rasbian.
 
 #### Ubuntu
 
-Supprimer le contenu de la carte SD et le remplacer par [Ubuntu 16.04 Mate](https://ubuntu-mate.org/raspberry-pi/ubuntu-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz) en le flashant sur elle. Remplacer le dossier /boot de Ubuntu par le dossier /boot de l'image Rasbian enregistrée. Puis, remplacer le dossier /rootfs/lib/modules de Ubuntu par le dossier Raspbian enregistré.
+Supprimer le contenu de la carte SD et flasher [Ubuntu 16.04 Mate](https://ubuntu-mate.org/raspberry-pi/ubuntu-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz) sur celle-ci. Remplacer le dossier /boot de Ubuntu par le dossier /boot de l'image Rasbian enregistrée. Puis, remplacer le dossier /rootfs/lib/modules de Ubuntu par le dossier Raspbian enregistré.
 
 #### Partition
 
@@ -79,23 +85,25 @@ Pour pouvoir démarrer le système sur la Raspberry, il est nécessaire que la c
 
 `dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait`
 
-Normalement il faudrait changer le PARTUUID (ou le UUID) dans cette ligne de commande. Puisqu'il est apparement difficile de le trouver sur le système modifié (il ne démarre pas avant d'avoir renseigné le UUID), cette solution est plus simple: on renseigne au /boot que la prochaine partition sur la carte SD est /root. Le système devrait maintenant pouvoir démarrer sur la Raspberry Pi 4.
+Normalement il faudrait changer le PARTUUID (ou le UUID) dans cette ligne de commande (identifie de manière unique une partition de données). Puisqu'il est apparement difficile de le trouver sur le système modifié (il ne démarre pas avant d'avoir renseigné le UUID), cette solution est plus simple : on renseigne à /boot que la prochaine partition sur la carte SD est /root. Le système devrait maintenant pouvoir démarrer sur la Raspberry Pi 4.
+
+Il faut dernièrement démarrer une fois le système Ubuntu sur la carte SD pour effectuer la première mise en place (nous avons installé la version desktop).
 
 #### Communication SSH
 
 Pour s'assurer que la Raspberry Pi 4 démarre bien, nous allons mettre en place la communication SSH en s'appuyant sur la [vidéo explicative](https://www.youtube.com/watch?v=8qleH35Kgjk).
 
-1. Insérer un fichier text brut vide nommé ssh sur PI_BOOT (attention à ne pas lui donner d'extension comme .txt. Il est possible de vérifier dans propriétés que le fichier n'a pas d'extension).
+1. Insérer un fichier text brut vide nommé `ssh` sur PI_BOOT (attention à ne pas lui donner d'extension comme `.txt`. Il est possible de vérifier dans propriétés qu'il n'en a pas).
 
-2. Dans l'onglet réseau sur l'ordinateur, cliquer Modification des connections... -> Ajouter -> Ethernet, puis dans les paramètres IPv4 sélectionner "Partagé avec d'autres ordinateurs". Dans les paramètres IPv6, sélectionner "Ignorer".
+2. Dans l'onglet réseau sur l'ordinateur (Ubuntu), cliquer `Modification des connections...` -> `Ajouter` -> `Ethernet`, puis dans les paramètres IPv4 sélectionner "Partagé avec d'autres ordinateurs". Dans les paramètres IPv6, sélectionner "Ignorer".
 
-3. Connecter la Raspberry Pi par ethernet et sélectionner la connection créée à l'étape 2 (il est judicieux de la nommer afin de la retrouver facilement. 
+3. Connecter la Raspberry Pi par ethernet et sélectionner la connection créée à l'étape 2 (il est judicieux de la nommer afin de la retrouver facilement). 
 Pour trouver l'IP de l'ordinateur utiliser:
 `hostname -I`
 Puis avec l'IP trouvée faire:
 `sudo nmap -sP -PI "IP"/24`
 
-4. Trouver le nom de la Raspberry en exécutant `/media/"utilisateur"/PI_ROOT/etc/hostname` et le noter.
+4. Trouver le nom de la Raspberry en exécutant `nano /media/"utilisateur"/PI_ROOT/etc/hostname` et le noter.
 
 5. Etablir la connection en exécutant `sudo ssh -X prmraspi@"IP"` et entrer le mot de passe par défaut: raspberry.
 
@@ -107,7 +115,7 @@ Puis avec l'IP trouvée faire:
 
 #### Augmenter la taille de PI_ROOT
 
-Sous connection ssh faire `gparted` et augmenter la taille de la deuxième partition qui contient root.
+Avec la connection ssh exécuter `gparted` et augmenter la taille de la deuxième partition qui contient root. Sans cette étape il n'y aurait pas assez de place pour ROS.
 
 ### Installation de ROS
 
@@ -126,7 +134,7 @@ sudo rosdep init
 rosdep update
 ```
 
-Certains packages ne viennet pas de base avec ROS :
+Certains packages ne sont pas installés par défaut :
 
 ```bash
 sudo apt-get -y install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui ros-kinetic-robot-state-publisher
@@ -135,3 +143,7 @@ sudo apt-get -y install ros-kinetic-turtlebot
 sudo apt-get -y install ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-move-base
 sudo apt-get -y install ros-kinetic-tf-conversions
 ```
+
+## Conclusion
+
+ROS devrait maintenant être installé et fonctionnel sur l'ordinateur et le robot. Il est désormais possible de passer à la mise en place du workspace qui permet la mise en oeuvre du robot sous ROS.
