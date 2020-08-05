@@ -54,12 +54,12 @@ Chaque fichier a un rôle différent ici :
 
 ### Comparaison avec notre robot
 
-Malgré le fait qu'il est possible de charger ce modèle dans Gazebo (les fichiers de lancement étant générés automatiquement), nous n'allons utiliser que le contenu pour mettre à jour le modèle de notre robot. Cette méthode a plusieurs avantages :
+Malgré le fait qu'il est possible de charger ce modèle dans Gazebo (les fichiers de lancement étant générés automatiquement), nous n'allons utiliser que son contenu pour mettre à jour le modèle de notre robot. Cette méthode a plusieurs avantages :
 
-1. Tant que la nomenclature est respectée dans Fusion 360, une modification même complexe dans la disposition/géométrie du robot ne génère pas un modèle urdf fautif
+1. Tant que la nomenclature est respectée dans Fusion 360, une modification même complexe dans la disposition/géométrie du robot génère un modèle urdf sans erreurs
 2. Les capteurs et certaines pièces doivent être définis manuellement pour le bon fonctionnement en simulation, d'où une intervention manuelle mène à un modèle plus robuste
 
-Le workspace `prm_ws` créé dans le **Tutoriel 2** contient tous les packages nécessaires à la simulation. Ils sont accessibles dans `/prm_ws/src` et tout travail sur le robot passe par la modification de ces fichiers source.
+Le workspace `prm_ws` créé dans le **Tutoriel 2** contient tous les packages nécessaires à la simulation. Ils sont accessibles dans `~/prm_ws/src` et tout travail sur le robot passe par la modification de ces fichiers source.
 Nous allons nous intéresser au package `prm_description`.
 
 [[images/tutoriel_3/Prm_description.png]]
@@ -106,7 +106,7 @@ est commentée. Cette modification permet de charger le modèle dans RViz sans u
 
 Nous supposons que le plugin fusion2urdf a été installé sur Fusion 360 (Windows) et que l'execution a été effectuée sur une copie du modèle 3D nommée `PRM_components_urdf` (**Attention :** veiller à ce que l'unité soit le millimètre). Le dossier généré par fusion2urdf doit s'appeler `PRM_components_urdf_description`. La dernière mise à jour du plugin doit être ultérieure au 01/04/2020.
 
-Nous supposons également qu'un workspace `prm_ws` a été créé dans `~/` avec le fichier source de ce repository. Nous utiliserons ici le package `prm_description`.
+Nous supposons également qu'un workspace `prm_ws` a été créé dans `~/` avec le fichier source de ce repository. Nous travaillons sur le package `prm_description`.
 
 ## Mise à jour des .stl
 
@@ -153,10 +153,10 @@ Un lien est notamment représenté par un repère ajouté automatiquement au mod
 
 Pour mettre à jour les **liens** :
 
-1. Changer le paramètre <mesh filename="[...]"/> pour qu'il corresponde au chemin vers les .stl du workspace (dans notre cas <mesh filename="package://prm_description/meshes/[nom du fichier ici]"/>). Le matériau par défaut peut être supprimé.
+1. Changer le paramètre <mesh filename="[...]"/> pour qu'il corresponde au chemin vers les .stl du workspace (dans notre cas `<mesh filename="package://prm_description/meshes/[nom du fichier ici]"/>`). Le matériau par défaut peut être supprimé.
 2. Remplacer les origines de `<inertial>`, `<visual>` et `<collision>` par les nouvelles valeurs (les deux dernières sont identiques), puis remplacer la masse et matrice d'inertie de `<inertial>` par les nouvelles valeurs.
 
-_Remarque :_ ne pas effectuer cette démarche pour `stem` et `caster`, nous allons les éditer manuellement par la suite.
+_Remarque :_ ne pas effectuer cette démarche pour les **liens** `stem` et `caster`, nous allons les éditer manuellement par la suite.
 
 ### 2. **Modification des joints et transmissions**
 
@@ -177,12 +177,13 @@ Une [**transmission**](http://wiki.ros.org/urdf/XML/Transmission) définit les p
 Pour mettre à jour les **joints** et **transmissions** :
 
 1. Actualiser l'attribut `<origin>` des joints (sauf pour `caster`).
-2. Vérifier que les propriétés des joints et transmissions soient correctes (réduction mécanique, limites, etc.). fusion2urdf génère un fichier séparé pour les transmissions. Celui-ci est à ignorer, il n'y a que les transmissions de la version précédente de `prm.xacro` à reprendre.
+2. Vérifier que les propriétés des joints et transmissions soient correctes (réduction mécanique, limites, etc.). fusion2urdf génère un fichier séparé pour les transmissions (`PRM_components_urdf.trans`). Celui-ci est à ignorer, il n'y a que les transmissions de la version précédente de `prm.xacro` à reprendre.
 
 ### 3. **Ajouts manuels**
 
-1. Remplacer le début du document par
+1. Remplacer le début de `prm.xacro` par
 ```xml
+<?xml version="1.0" ?>
 <robot name="prm" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!--Raccourcis - similaires a des variabls auxquelles on assigne des valeurs par defaut-->
@@ -256,9 +257,9 @@ pour actualiser le nom du robot et les fichiers complémentaires.
    <limit effort="100000000" velocity="100000000"/>
 </joint>
 ```
-en adaptant l'origine de la bille porteuse au modèle (calcul manuel des coordonnées).
+en adaptant l'origine de la bille porteuse au modèle (calcul manuel des coordonnées/relever les valeur sur Fusion360).
 
-3. Changer éventuellement l'axe de rotation de certains joints en veillant à utiliser des nombres entiers positifs pour les axes (par exemple `<axis xyz="0 1 0"/>`) selon la direction indiquée par `<axis>` (`xyz="0.0 0.01 -0.0` devient `xyz="0 1 0"`). Cette opération n'est pas forcément nécessaire, nous ne l'avons appliqué que aux roues.
+3. Changer l'axe de rotation de certains joints en veillant à utiliser des nombres entiers positifs pour les axes selon la direction indiquée par `<axis>` (`xyz="0.0 0.01 -0.0` devient `xyz="0 1 0"`, veiller à l'utilisation d'entiers positifs). Cette opération n'est pas forcément nécessaire, nous ne l'avons appliqué que aux roues.
 
 4. Ajouter des repères pour que les capteurs soient orientés dans la bonne direction.
 Pour le lidar, ajouter
@@ -275,7 +276,7 @@ Pour le lidar, ajouter
 ```
 Il faudra par la suite analyser tous les capteurs pour s'assurer que l'orientation est la bonne. Nous décrirons dans les tutoriels suivants comment visualiser les repères des capteurs.
 
-`prm.xacro` étant prêt, il faut le copier (`prm_reel.xacro`) en veillant à commenter la ligne
+`prm.xacro` étant actualisé, il faut le copier (`prm_reel.xacro`) en veillant à commenter la ligne
 ```xml
 <!--xacro:include filename="$(find prm_description)/urdf/prm.gazebo" /-->
 ```
@@ -329,6 +330,6 @@ camera_tilt_controller:
 
 # Conclusion
 
-Cette procédure peut paraître longue, mais peut être rapide avec un peu d'entraînement.
+Cette procédure peut paraître longue, mais est rapide avec un peu d'entraînement.
 
-Quand le résultat de la simulation est satisfaisant, nous préconisons de remplacer les fichiers modifiés dans /plateforme-robotique-mobile (repo), puisqu'il s'agira toujours de la version précédente. Cela permet aussi de mettre à jour facilement le remote sur github.
+Quand le résultat de la simulation est satisfaisant, nous préconisons de remplacer les fichiers modifiés de `/plateforme-robotique-mobile` (repo git), puisqu'il s'agira toujours de la version précédente. Cela permet aussi de mettre à jour facilement le remote sur github.
