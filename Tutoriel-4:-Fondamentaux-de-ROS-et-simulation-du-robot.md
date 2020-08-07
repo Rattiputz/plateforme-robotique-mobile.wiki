@@ -74,9 +74,9 @@ _Remarque :_ pour ne pas se perdre dans les innombrables terminaux, utiliser `ct
 
 [[images/tutoriel_4/Sim_gazebo.png]]
 
-Quelques points sont à noter sur le fichier de lancement (consultable [ici]()) :
+Quelques points sont à noter sur le [fichier de lancement](/Rattiputz/plateforme-robotique-mobile/tree/master/prm_ws/src/prm_gazebo/launch/prm_world.launch) :
 
-- la ligne `<arg name="world_name" value="$(find prm_gazebo)/worlds/turtlebot_playground.world"/>` précise quel monde est à utiliser. Nous avons choisi le monde par défaut de la plateforme **turtlebot** (qui sert de base à beaucoup d'exemples dans les tutoriels de ROS), mais en commentant cette ligne (et en décommentant la ligne `<!--arg name="world_name" value="$(find prm_gazebo)/worlds/prm.world"/-->`), le modèle 3D d'un garage très vaste est disponible pour tester la navigation autonome (**Attention :** ce monde est très lourd en ressources)
+- la ligne `<arg name="world_name" value="$(find prm_gazebo)/worlds/turtlebot_playground.world"/>` précise quel environnement est utilisé. Nous avons choisi le monde par défaut de la plateforme **turtlebot** (qui sert de base à beaucoup d'exemples dans les tutoriels de ROS), mais en commentant cette ligne (et en décommentant la ligne `<!--arg name="world_name" value="$(find prm_gazebo)/worlds/prm.world"/-->`), le modèle 3D d'un garage très vaste est disponible pour tester la navigation autonome (**Attention :** la simulation de cet environnement est particulièrement gourmande en ressources, et elle s'effectue sur un seul coeur. L'ordinateur est donc susceptible de ralentir la simulation)
 - `<param name="robot_description" command="$(find xacro)/xacro.py '$(find prm_description)/urdf/prm.xacro'"/>` charge la description du robot obtenue dans le **Tutoriel 3**. En changeant ce chemin, il est facile d'adapter cette simulation à un autre robot ou de simuler l'interaction entre plusieurs robots
 
 Si l'installation a bien été faite, la simulation devrait atteindre 60 fps. Si ce n'est pas le cas, il faut éventuellement suivre les démarches d'installation de Gazebo 9 à nouveau.
@@ -143,7 +143,7 @@ Le robot devrait se déplacer en cercle maintenant. Appuyer sur **actualiser** d
 
 [[images/tutoriel_4/Rqt_graph(2).png]]
 
-En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un message à travers le topic `/cmd_vel`. Dans le modèle de notre robot ce topic définit la vitesse de notre robot (voir code ci-dessous) : le message est passé à la simulation (la node `/gazebo`) qui gère le modèle du robot. Dans le vocabulaire de ROS, une node au bout d'une flèche est **abonnée** (**subscriber**) et une node qui est l'origine d'une flèche **publie** (**publisher**) un message.
+En effet, la commande `rostopic pub` créé une node (`/rostopic_11606_1589109273698` dans notre exemple) qui publie un **message** à travers le topic `/cmd_vel`. Dans le modèle de notre robot ce topic régit sur la vitesse de notre robot (voir code ci-dessous). Le message (de type `geometry_msgs/Twist`, prédéfini dans ROS) est ensuite envoyé à la simulation (la node `/gazebo`) qui gère le modèle du robot. Dans le vocabulaire de ROS, une node au bout d'une flèche est **abonnée** (**subscriber**) et une node qui est l'origine d'une flèche **publie** (**publisher**) un message.
 
 Enfin Gazebo utilise le controlleur différentiel des roues défini dans `/prm_description/urdf/prm.gazebo` pour commander les joints correspondant aux roues gauche et droite :
 
@@ -163,8 +163,7 @@ Enfin Gazebo utilise le controlleur différentiel des roues défini dans `/prm_d
     </plugin>
   </gazebo>
 ```
-
-À partir de cette commande, le plugin `differential_drive_controller` effectue les calculs nécessaires pour respecter cette commande en vitesse.
+Le plugin `differential_drive_controller` effectue les calculs nécessaires pour respecter la commande en vitesse  (`<commandTopic>cmd_vel</commandTopic>`) par le biais d'un controlleur PID virtuel. Son objectif est d'asservir le repère `odom` (donne la position, vitesse du robot) en vitesse de translation et de rotation selon la consigne publiée sur le topic `/cmd_vel`.
 
 ### L'arbre des transformées `/tf`
 
@@ -180,9 +179,11 @@ Les nodes `/gazebo` et `/robot_state_publisher` (`prm_description/prm_rviz.launc
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="state_publisher"/>
 ```
 
-Il est nécessaire d'envoyer ces messages sans lesquels RViz ne pourrait pas reconstituer le modèle du robot. Dans la simulation nous utilisons un plugin qui publie les positions des joints automatiquement en fonction de leur position dans Gazebo ; dans le cas réel c'est à nous d'écrire des packages qui publient ces messages.
+Il est nécessaire d'envoyer ces messages sans lesquels RViz ne pourrait pas reconstituer le modèle du robot. Dans la simulation nous utilisons un plugin qui publie les positions des joints automatiquement en fonction de leur position dans Gazebo.
 
-`/tf` est particulièrement important parce qu'il calcule de manière dynamique la position et l'orientation ces repères, qui donnent par exemple la position du robot, l'état de ses joints (caméra, roues...) et l'état des capteurs. Si `/tf` ne fonctionne pas correctement, RViz ne pourra pas par exemple déterminer la position des obstacles (que ce soit dans la simulation ou dans le monde réel) par rapport au scan laser.
+Pour ensuite mettre en oeuvre le robot physique, il faut publier manuellement l'état de tous les joints pour que ROS puisse reconstituer le modèle du robot.
+
+`/tf` est particulièrement important comme il calcule de manière dynamique la position et l'orientation ces repères, qui donnent par exemple la position du robot, l'état de ses joints (caméra, roues...) et l'état des capteurs. Si `/tf` ne fonctionne pas correctement, RViz ne pourra pas par exemple déterminer la position d'obstacles (que ce soit dans la simulation ou dans le monde réel) par rapport au robot.
 
 Nous allons utiliser deux outils pour visualiser ces repères :
 
@@ -197,16 +198,17 @@ Dans un nouvel onglet, exécuter `rosrun rqt_tf_tree rqt_tf_tree` (sans fermer l
 
 Nous retrouvons ici les repères liés aux liens définis dans le modèle urdf. En ce qui concerne notre robot, `base_link` est l'origine à partir de laquelle nous connaissons une transformée vers chaque repère.
 
-Certains repères ne correspondent pas à une pièce du robot. Par exemple, `laser` est un repère indépendant de `laser_1`. Cette modification a été opérée pour deux raisons :
+Certains repères ne correspondent pas à une pièce du robot. Par exemple, `laser` est un repère indépendant de `laser_1`. Cette modification a été effectuée pour deux raisons :
 
-- le fabricant du lidar donne l'orientation du repère `laser` pour que le scan 2D soit orienté de la bonne manière. Or `laser_1` a été généré automatiquement et définit la position du lidar sur le robot. Nous ne pouvons pas le modifier (par exemple le tourner, le déplacer) car cela engendrerait un déplacement ou une rotation de la pièce dans notre modèle. Le fait de définir un deuxième repère `laser` nous donne la liberté de le placer au centre du lidar (avec l'orientation précisée par le fabricant, voir figure ci-dessous) sans affecter de pièces du robot.
+- le fabricant du lidar donne l'orientation du repère `laser` par rapport au lidar pour que le scan 2D soit orienté de la bonne manière. Or `laser_1` a été généré automatiquement et définit la position du lidar sur le robot. Nous ne pouvons pas le modifier (par exemple le tourner, le déplacer) car cela engendrerait un déplacement ou une rotation de la pièce dans notre modèle. Le fait de définir un deuxième repère `laser` nous donne la liberté de le placer au centre du lidar (avec l'orientation précisée par le fabricant, voir figure ci-dessous) sans affecter de pièces du robot.
 
 [[images/tutoriel_4/Rplidar_A1.png]]
+
 - pour mettre en oeuvre Hector SLAM, un algorithme de SLAM, un prérequis est une transformée directe entre le lien de base et le repère lié au laser. Dans notre cas cette condition ne serait pas vérifiée car `laser_1` est séparé de `base_link` par deux liens.
 
-Une autre transformée est présente ici, de `odom` vers `base_link`. `odom` est le repère lié à **l'odométrie** qui estime la position du robot dans l'espace. Cela est possible par exemple avec les capteurs, ou encore tenant compte du déplacement du robot grâce au déplacement du robot.
+Une autre transformée est présente ici, de `odom` vers `base_link`. `odom` est le repère lié à **l'odométrie** qui estime la position du robot dans l'espace. Le calcul des coordonnées du repère `odom` peut s'effectuer soit avec les capteurs (une approche probabiliste qui repère le scan laser du lidar par rapport à l'environnement connu pour en déduire la position du robot, **hector SLAM** par exemple), soit en utilisant les données sur le déplacement du robot (les codeurs sur les roues du robot permettent d'obtenir la vitesse du robot à tout temps. En l'intégrant sur le temps, on retrouve le chemin qu'a parcouru le robot, **gmapping** par exemple).
 
-Étant donné que nous sommes en simulation ce repère est exact, c'est à dire qu'il donne la position exacte de `base_link` par rapport à l'origine. Un algorithme de cartographie peut alors déssiner très facilement une carte de l'environnement avec le scan 2D, puisque une transformée exacte existe entre l'origine de la carte (que l'on fixera au repère `odom`) et le repère `laser`. Cette procédure sera explorée plus en détail dans le **Tutoriel 5**.
+Étant donné que nous sommes en simulation ce repère est exact, c'est à dire qu'il donne la position exacte de `base_link` par rapport à l'origine. Un algorithme de cartographie peut alors déssiner une carte de l'environnement avec le scan 2D, puisque une transformée existe entre l'origine de la carte (que l'on fixera au repère `odom`) et le repère `laser`. Cette procédure sera explorée plus en détail dans le **Tutoriel 5**.
 
 Dernièrement, cet outil nous indique les détails des transformées entre les différents repères. Une donnée intéressante est `Average rate`, la fréquence d'actualisation des repères. Pour illustrer ce propos, dans la fenêtre RViz le robot est encore en train de suivre une trajectoire circulaire. Les roues et la caméra sont visiblement en retard, ce qui est lié au fait que leur fréquence d'actualisation (10 Hz) est 100 fois inférieure à la fréquence d'actualisation des joints fixes (1000 Hz).
 
