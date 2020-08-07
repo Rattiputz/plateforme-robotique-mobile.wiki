@@ -34,9 +34,9 @@ La structure générale des packages est volontairement assez libre (l'objectif 
 
 Veuillez consulter le wiki sur les [nodes](http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes) et [topics](http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics) pour avoir une description complète de ces deux notions.
 
-En simplifiant beaucoup l'architecture de ROS, chaque package met à disposition du code qui sera executé par une ou plusieurs **nodes** qui transmettent et reçoivent des informations (**topics**). Nous allons explorer par la suite quelques exemples de nodes et topics.
+En simplifiant l'architecture de ROS, chaque package met à disposition du code qui sera executé par une ou plusieurs **nodes** qui transmettent et reçoivent des informations (**message**). Ces informations sont transmises par des chemins entre les nodes (**topics**). Nous allons explorer par la suite quelques exemples de nodes et topics.
 
-Il est à noter que cette architecture n'est limitée que par la puissance de calcul attribuée à chaque node, et par la vitesse de transmission des données pour les topics. Elle est donc particulièrement intéressante pour gérer un système de plusieurs unités de calcul séparées, par exemple en attribuant les tâches de gestion complexes à un ordinateur fixe qui donne des ordres à de nombreuses unités mobiles.
+Il est à noter que cette architecture n'est limitée que par la puissance de calcul attribuée à chaque node, et par la vitesse de transmission des données par les topics. Elle est donc particulièrement intéressante pour gérer un système de plusieurs unités de calcul séparées, par exemple en attribuant les tâches de gestion complexes à un ordinateur fixe qui donne des ordres à de nombreuses unités mobiles.
 
   </p>
 </details>
@@ -61,17 +61,20 @@ Nous allons tout d'abord parler de la simulation dans un environnement virtuel, 
 
 Pour pouvoir simuler l'environnement de façon virtuel, nous allons utiliser Gazebo pour visualiser le robot et RViz pour obtenir les données des capteurs.
 
-Pour lancer ROS, exécuter `roscore` dans un nouveau terminal. Cette étape n'est pas strictement nécessaire ici, mais il s'agit d'une bonne pratique pour se préparer au lancement de ROS sur deux machines différentes.
+Pour lancer ROS, exécuter `roscore` dans un nouveau terminal. Cette étape n'est pas strictement nécessaire ici, mais il s'agit d'une bonne pratique pour se préparer au lancement de ROS sur plusieurs machines.
 
 ### Lancement de Gazebo
 
-Ensuite, il faut lancer Gazebo pour simuler l'environnement: `roslaunch prm_gazebo prm_world.launch`. `roslaunch` est la commande que nous allons utiliser pour lancer nos propres packages. Une commande simmilaire, `rosrun`, permet de lancer une node à la fois. `prm_gazebo` est le nom du package qu'on utilise ici (il est responsable de lancer la simulation du robot sur Gazebo). `prm_world.launch` est le fichier de lancement, qui lance Gazebo avec une monde simulé prédéfini et insère notre robot dans ce monde.
+Ensuite, il faut lancer Gazebo pour simuler l'environnement : `roslaunch prm_gazebo prm_world.launch`.
+`roslaunch` est la commande que nous allons utiliser pour lancer nos packages. En effet un fichier `.launch` peut avoir plusieurs fonctionnalités (lancer une node, lancer un autre fichier de lancement `.launch`, etc.), et cette commande exécute automatiquement toutes ces requêtes. Une commande simmilaire est `rosrun`, qui permet de lancer une node à la fois.
+
+`prm_gazebo` est le nom du package qu'on utilise ici (il est responsable de lancer la simulation du robot sur Gazebo). `prm_world.launch` est le fichier de lancement, qui lance Gazebo avec une monde simulé prédéfini et insère notre robot dans ce monde.
 
 _Remarque :_ pour ne pas se perdre dans les innombrables terminaux, utiliser `ctrl+maj+t` pour ouvrir un nouvel onglet dans une fenêtre de terminal. Cette astuce est particulièrement utile en ssh.
 
 [[images/tutoriel_4/Sim_gazebo.png]]
 
-Quelques points sont à noter sur le fichier de lancement :
+Quelques points sont à noter sur le fichier de lancement (consultable [ici]()) :
 
 - la ligne `<arg name="world_name" value="$(find prm_gazebo)/worlds/turtlebot_playground.world"/>` précise quel monde est à utiliser. Nous avons choisi le monde par défaut de la plateforme **turtlebot** (qui sert de base à beaucoup d'exemples dans les tutoriels de ROS), mais en commentant cette ligne (et en décommentant la ligne `<!--arg name="world_name" value="$(find prm_gazebo)/worlds/prm.world"/-->`), le modèle 3D d'un garage très vaste est disponible pour tester la navigation autonome (**Attention :** ce monde est très lourd en ressources)
 - `<param name="robot_description" command="$(find xacro)/xacro.py '$(find prm_description)/urdf/prm.xacro'"/>` charge la description du robot obtenue dans le **Tutoriel 3**. En changeant ce chemin, il est facile d'adapter cette simulation à un autre robot ou de simuler l'interaction entre plusieurs robots
