@@ -30,6 +30,8 @@ echo "source ~/prm_ws/devel/setup.bash" >> ~/.bashrc
 
 **Important :** ne pas utiliser `sudo` pour exécuter ces commandes, ce qui aurait pour conséquence de rendre le workspace inaccessible par ROS, qui n'utilise pas systématiquement `sudo`.
 
+__Remarque :__ si une opération manuelle (ajout, modification...) des packages empêche leur détection par ROS, la commande `rospack profile` permet d'effectuer la détection de ces packages.
+
 ## Explication
 
 Avec les démarches ci-dessus nous avons créé un workspace, c'est-à-dire :
